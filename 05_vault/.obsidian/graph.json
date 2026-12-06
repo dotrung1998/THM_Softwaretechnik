@@ -1,0 +1,29 @@
+{
+  "collapse-filter": false,
+  "search": "-path:vorlagen",
+  "showTags": true,
+  "showAttachments": false,
+  "hideUnresolved": false,
+  "showOrphans": true,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    { "query": "path:v0", "color": { "a": 1, "rgb": 5016565 } },
+    { "query": "path:v90", "color": { "a": 1, "rgb": 11032055 } },
+    { "query": "path:ue0", "color": { "a": 1, "rgb": 2278750 } },
+    { "query": "path:quellen/", "color": { "a": 1, "rgb": 15680580 } },
+    { "query": "path:lernen/", "color": { "a": 1, "rgb": 16096779 } },
+    { "query": "path:START-HERE", "color": { "a": 1, "rgb": 9741240 } }
+  ],
+  "collapse-display": false,
+  "showArrow": true,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.2,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": false,
+  "centerStrength": 0.5,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 220,
+  "scale": 1,
+  "close": false
+}

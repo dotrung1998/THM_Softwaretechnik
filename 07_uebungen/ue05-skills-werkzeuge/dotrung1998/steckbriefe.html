@@ -1,0 +1,1271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steckbriefe – Softwaretechnik (THM)</title>
+<style>
+  :root {
+    --thm-gruen: #80BA24;
+    --thm-grau: #4A5C66;
+    --thm-rot: #9C132E;
+    --thm-gelb: #F4AA00;
+    --thm-hellblau: #00B8E4;
+    --thm-blau: #002878;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 1.25rem 3rem;
+    background: #FFFFFF;
+    color: var(--thm-grau);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 72rem;
+    margin: 0 auto;
+  }
+
+  header {
+    border-top: 0.5rem solid var(--thm-gruen);
+    padding-top: 1.75rem;
+    margin-bottom: 1.75rem;
+  }
+
+  h1 {
+    margin: 0 0 0.75rem;
+    padding-left: 0.9rem;
+    border-left: 0.4rem solid var(--thm-gruen);
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    line-height: 1.2;
+    color: var(--thm-grau);
+  }
+
+  p { margin: 0 0 1rem; color: var(--thm-grau); }
+
+  a {
+    color: var(--thm-blau);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover, a:focus { text-decoration-thickness: 0.15em; }
+
+  .werkzeug {
+    display: grid;
+    grid-template-columns: minmax(15rem, 20rem) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .liste {
+    border-top: 0.3rem solid var(--thm-gruen);
+    padding-top: 1rem;
+  }
+
+  label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  input[type="search"] {
+    width: 100%;
+    padding: 0.6rem 0.75rem;
+    border: 0.1rem solid var(--thm-grau);
+    border-radius: 0.2rem;
+    background: #FFFFFF;
+    color: var(--thm-grau);
+    font: inherit;
+  }
+
+  input[type="search"]:focus-visible {
+    outline: 0.2rem solid var(--thm-blau);
+    outline-offset: 0.1rem;
+  }
+
+  .treffer {
+    margin: 0.6rem 0;
+    font-size: 0.9rem;
+  }
+
+  #namen {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 62vh;
+    overflow-y: auto;
+    border: 0.0625rem solid var(--thm-grau);
+    border-radius: 0.2rem;
+  }
+
+  #namen button {
+    display: block;
+    width: 100%;
+    padding: 0.55rem 0.7rem;
+    border: 0;
+    border-bottom: 0.0625rem solid var(--thm-grau);
+    background: #FFFFFF;
+    color: var(--thm-grau);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  #namen li:last-child button { border-bottom: 0; }
+
+  #namen button:hover,
+  #namen button:focus-visible {
+    outline: 0.15rem solid var(--thm-blau);
+    outline-offset: -0.15rem;
+  }
+
+  #namen button[aria-current="true"] {
+    background: var(--thm-grau);
+    color: #FFFFFF;
+  }
+
+  #namen button[aria-current="true"] .stg { color: #FFFFFF; }
+
+  .name { font-weight: 700; }
+
+  .stg {
+    display: block;
+    font-size: 0.82rem;
+    line-height: 1.35;
+  }
+
+  .detail {
+    border-top: 0.3rem solid var(--thm-gruen);
+    padding: 1rem 0 0;
+    min-height: 10rem;
+  }
+
+  .detail-kopf {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 0.0625rem solid var(--thm-grau);
+    padding-bottom: 0.75rem;
+    margin-bottom: 1rem;
+  }
+
+  .detail-kopf h2 {
+    margin: 0;
+    padding-left: 0.75rem;
+    border-left: 0.35rem solid var(--thm-gruen);
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: var(--thm-grau);
+  }
+
+  .profil-link { font-weight: 700; }
+
+  .detail h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.1rem;
+    color: var(--thm-grau);
+  }
+
+  .detail h4 { margin: 1.2rem 0 0.4rem; color: var(--thm-grau); }
+
+  .detail ul { margin: 0 0 1rem; padding-left: 1.4rem; }
+
+  .detail li { margin-bottom: 0.2rem; }
+
+  .detail code {
+    padding: 0.05rem 0.3rem;
+    border: 0.0625rem solid var(--thm-grau);
+    border-radius: 0.2rem;
+    font-size: 0.9em;
+  }
+
+  .leer { color: var(--thm-grau); font-style: italic; }
+
+  @media (max-width: 46rem) {
+    .werkzeug { grid-template-columns: 1fr; }
+    #namen { max-height: 18rem; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Steckbriefe der Übung Softwaretechnik</h1>
+    <p>
+      Wähle links einen Benutzernamen. Rechts erscheint der zugehörige Steckbrief
+      mit einem Link auf das GitHub-Profil. Die Suche filtert nach Benutzername
+      und Studiengang.
+    </p>
+  </header>
+
+  <div class="werkzeug">
+    <section class="liste" aria-label="Liste der Benutzernamen">
+      <label for="suche">Suche nach Benutzername oder Studiengang</label>
+      <input id="suche" type="search" autocomplete="off" spellcheck="false" placeholder="z. B. aayd oder Wirtschaftsinformatik">
+      <p id="treffer" class="treffer" role="status"></p>
+      <ul id="namen"></ul>
+    </section>
+
+    <section class="detail" aria-label="Gewählter Steckbrief">
+      <div id="inhalt" aria-live="polite"></div>
+    </section>
+  </div>
+</main>
+
+<script>
+const STECKBRIEFE = [
+  {
+    "benutzer": "aalg",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 5. Semester",
+    "profil": "https://github.com/aalg",
+    "markdown": "# Steckbrief aalg\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nEinführung in die Programmierung absolviert. Auf IntelliJ gearbeitet mit Java.\n\n## Das erwarte ich von der Veranstaltung\n\nErklärungen so gut wie es geht zu übermitteln.\n"
+  },
+  {
+    "benutzer": "aayd",
+    "studiengang": "Wirtschaftsinformatik, 5. Semester",
+    "profil": "https://github.com/aayd",
+    "markdown": "# Steckbrief aayd\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bereits in Hochschulprojekten mit verschiedenen Programmiersprachen und Technologien gearbeitet und dabei Erfahrungen mit Git und GitHub gesammelt.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte meine Kenntnisse in der Softwareentwicklung erweitern und lernen, wie man Softwareprojekte strukturiert und erfolgreich umsetzt.\n"
+  },
+  {
+    "benutzer": "adni",
+    "studiengang": "Wirtschaftsinformatik und 3. Semester",
+    "profil": "https://github.com/adni",
+    "markdown": "# Steckbrief <adni>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik und 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "AF",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/AF",
+    "markdown": "# Steckbrief AF\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nSelbst bisher nicht wirklich programmiert. \nAktuell CS Managerin bei einem FinTech und betreue zwei Softwarelösungen für den öffentlichen Sektor mit.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erhoffe mir einen tieferen Einblick in die Softwareentwicklung und wie ich Werkzeuge wie Git und GitHub sicher anwenden kann. \n"
+  },
+  {
+    "benutzer": "agbr",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/agbr",
+    "markdown": "# Steckbrief agbr\n\n## Studiengang und Semester\nWirtschaftsinformatik B.Sc., 3. Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe im Studium erste Erfahrungen mit der Programmierung in Java sammeln können. Mit der Entwicklung größerer Softwareprojekte habe ich bisher noch wenig Erfahrung:)\n\n## Das erwarte ich von der Veranstaltung\nIch möchte lernen wie Softwareprojekte geplant, entwickelt und umgesetzt werden und dabei praktische Erfahrungen sammeln.\n"
+  },
+  {
+    "benutzer": "Agub",
+    "studiengang": "Organisation und IT-Sicherehit B.Sc 3. Semester",
+    "profil": "https://github.com/Agub",
+    "markdown": "# Steckbrief Antonio\n\n## Studiengang und Semester\n\nOrganisation und IT-Sicherehit B.Sc \n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nCode-Analyse\n\n## Das erwarte ich von der Veranstaltung\n\nDas ich vieles neues lerne und mich weiterbilden kann.\n"
+  },
+  {
+    "benutzer": "ahyi",
+    "studiengang": "Wirtschaftsinformatik Semester 3",
+    "profil": "https://github.com/ahyi",
+    "markdown": "# Steckbrief <ahyi>\n\n## Studiengang und Semester\n\n…\nWirtschaftsinformatik Semester 3\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "akyf",
+    "studiengang": "… Wirschaftsinformatik 3. Semester",
+    "profil": "https://github.com/akyf",
+    "markdown": "# Steckbrief <kürzel>\n\n## Studiengang und Semester\n\n… Wirschaftsinformatik 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch wusste bisher sehr wenig über das Thema Softwareentwickung. je mehr ich lerne, worüber es im Allgemeinen geht, desto interessanter finde ich das Ganze.\n…\n\n## Das erwarte ich von der Veranstaltung\nvon der Veranstaltung erwarte ich noch mehr praktische und theoretische Kenntnisse rund um den Begriff Softwareentwickung zu erwerben.Zudem erwarte ich auch, dass der Dozent sich Zeit nimmt, um alles, insbesondere die für Studierende relevante Themen, möglichst ausführlich zu erklären. \n…\n"
+  },
+  {
+    "benutzer": "ale563",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/ale563",
+    "markdown": "# Steckbrief <ale563>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "Anas23088",
+    "studiengang": "Ich studiere Wirtschaftsinformatik und bin im 5. Semester.",
+    "profil": "https://github.com/Anas23088",
+    "markdown": "\n# Steckbrief Anas\nIch belege diese Semester das Modul Softwaretechnik\n## Studiengang und Semester\nIch studiere Wirtschaftsinformatik und bin im 5. Semester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe bisher erste Erfahrungen mit Softwareentwicklung gesammelt.\n\n## Das erwarte ich von der Veranstaltung\nIch möchte lernen, wie man mit Git und GitHub arbeitet und Softwareprojekte entwickelt.\nAußerdem möchte ich lernen, wie man gemeinsam an Softwareprojekte arbeitet."
+  },
+  {
+    "benutzer": "anddun",
+    "studiengang": "Wirtschaftsinformatik Bachelor im 3. Semester",
+    "profil": "https://github.com/anddun",
+    "markdown": "Steckbrief anddun\n\nStudiengang und Semester\nWirtschaftsinformatik Bachelor im 3. Semester\n\nMeine bisherige Erfahrung mit Softwareentwicklung\nIch habe in der zweijährigen höheren Berufsfachschule für Informationsverarbeitung bereits Erfahrung durch Visual Basic in Softwareentwicklung gemacht \n\nDas erwarte ich von der Veranstaltung\nIch erwarte, dass ich neues Wissen erlange für die Zukunft"
+  },
+  {
+    "benutzer": "andel0",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/andel0",
+    "markdown": "# Steckbrief andel0\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nHabe das Modul \"Einführung in die Programmierung\" an der THM absolviert und habe dort die Grundlagen von Java gelernt.\nAnsonsten habe ich ein paar kleine Bash Skripte geschrieben.\n\n## Das erwarte ich von der Veranstaltung\n\nDa ich mich für Cybersecurity interessiere, würde ich mich sehr für die Sicherheitsaspekte von Software interessieren und auch wünschen, dass diese auch behandelt werden. :-)\n"
+  },
+  {
+    "benutzer": "anpa",
+    "studiengang": "Ich studiere Wirtschaftsinformatik und bin im siebten Semester",
+    "profil": "https://github.com/anpa",
+    "markdown": "# Steckbrief anpa\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik und bin im siebten Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bereits erste Erfahrungen mit der Programmiersprache Java gesammelt und grundlegende Programmierkonzepte kennengelernt.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man Git zur Versionsverwaltung nutzt und wie man gemeinsam an Softwareprojekten arbeitet. Außerdem möchte ich die einzelnen Schritte der Softwareentwicklung besser verstehen.\n\n\n\nIch freue mich darauf, das Gelernte praktisch anzuwenden.\n"
+  },
+  {
+    "benutzer": "anushka",
+    "studiengang": "Wirtschaftsinformatik Semester 3",
+    "profil": "https://github.com/anushka",
+    "markdown": "# Steckbrief <anushka>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik Semester 3\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "AR",
+    "studiengang": "…Wirtschaftsinformatik und 5 Semester",
+    "profil": "https://github.com/AR",
+    "markdown": "\n# Steckbrief <AR>\n\n## Studiengang und Semester\n\n…Wirtschaftsinformatik und 5 Semester\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n… kleinere Websites mit html und css erstellt und mit Java Objektorientiert programmiert. \n\n## Das erwarte ich von der Veranstaltung\n\n…Ich möchte lernen, wie man mit Git im Team arbeitet.\n"
+  },
+  {
+    "benutzer": "asi",
+    "studiengang": "…Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/asi",
+    "markdown": "# Steckbrief <kürzel>\n\n## Studiengang und Semester\n\n…Wirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…Bisher gar keine Erfahrungen\n\n## Das erwarte ich von der Veranstaltung\n\n…Ich erwarte eine gute Einführung in die Softwaretechnik und ggf. eigene Projekte bauen zu können. \n"
+  },
+  {
+    "benutzer": "asng24",
+    "studiengang": "Studiengang nicht angegeben",
+    "profil": "https://github.com/asng24",
+    "markdown": "# Steckbrief <asng24>\n\n## Studiengang und Semester\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nich habe keine Erfahrung mit Softwareentwicklung\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\nIch möchte lernen, wie man Softwareprojekte gemeinsam plant und mit Git und GitHub bearbeitet."
+  },
+  {
+    "benutzer": "athr",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/athr",
+    "markdown": "# Steckbrief athr\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nich habe github persönlich erfunden mit gerlach\n\n## Das erwarte ich von der Veranstaltung\n\nwenig theorie mehr praxis, um sich mehr zu engagieren. mehr bonuspunkte für die Klausur ^^"
+  },
+  {
+    "benutzer": "avon507",
+    "studiengang": "Wirtschaftsinformatik, 3.Semester",
+    "profil": "https://github.com/avon507",
+    "markdown": "# Steckbrief <avon507>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3.Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe Erfahrungen in kleinen Skripten und in den Grundlagen der Programmierung gesammelt.\nDer Schlüssel zum Erfolg liegt nicht in einmaligen Anstrengungen sondern in kontinuierlichen Praxis.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte einen tiefgründigen Einblick in die Methoden und Werkzeuge der Softwaretechnik.\nDie Grundlagen nachhaltig und zukunftsorientiert zu lernen, insbesondere im Hinblick auf den \nEinsatz von Künstlicher Intelligenz.\n"
+  },
+  {
+    "benutzer": "Aza",
+    "studiengang": "Organisations und IT Sicherheit 3.Semester Beachlor",
+    "profil": "https://github.com/Aza",
+    "markdown": "# Steckbrief Youssef Azarfane\n\n## Studiengang und Semester\n\nOrganisations und IT Sicherheit 3.Semester\nBeachlor\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe leider noch nicht so viel Erfahrung bisher gesammelt.\n\n## Das erwarte ich von der Veranstaltung\n\nDas ich in dem Modul was neues Lernen kann und lerne wie man eine Software entwickelt.\n"
+  },
+  {
+    "benutzer": "azm96",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/azm96",
+    "markdown": "# Steckbrief azm96\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nProgrammieren 1 in Java. Mit Git habe ich bisher nicht gearbeitet.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man im Team an Software arbeitet.\n"
+  },
+  {
+    "benutzer": "Bblj09",
+    "studiengang": "Wirtschaftsinformatik (Bachelor), 5.Semester",
+    "profil": "https://github.com/Bblj09",
+    "markdown": "# Steckbrief Bblj09\n\n## Studiengang und Semester\nWirtschaftsinformatik (Bachelor), 5.Semester\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe im Studium erste Erfahrungen mit Java gesammelt. Dabei habe ich kleinere Programme und Übungsaufgaben bearbeitet.\n\n\n## Das erwarte ich von der Veranstaltung\nIch möchte lernen, wie man Softwareprojekte strukturiert plant und gemeinsam mit Git und Github bearbeitet\n…\n"
+  },
+  {
+    "benutzer": "bima",
+    "studiengang": "Wirtschaftsinformatik (B.Sc.), 7. Semester, THM",
+    "profil": "https://github.com/bima",
+    "markdown": "# Steckbrief bima\n\n## Studiengang und Semester\n\nWirtschaftsinformatik (B.Sc.), 7. Semester, THM\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIm Studium habe ich ein Webtechnologien-Projekt umgesetzt, ein Buchungssystem für Lagerräume mit HTML, CSS, JavaScript, PHP, MariaDB und Docker, sowie ein DevOps-Projekt.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte Softwaretechnik gut verstehen und lernen, wie sie in der Praxis angewendet wird und wofür man sie einsetzt.\n"
+  },
+  {
+    "benutzer": "bunter95",
+    "studiengang": "Wirtschaftsinformatik B.Sc. im dritten Semester.",
+    "profil": "https://github.com/bunter95",
+    "markdown": "# Steckbrief bunter95\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc. im dritten Semester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nNoch keine Erfahrungen sammeln können.\n\n## Das erwarte ich von der Veranstaltung\n\nNeues Wissen zu erlernen und dies strategisch einzusetzen.\n"
+  },
+  {
+    "benutzer": "cms",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/cms",
+    "markdown": "# Steckbrief <cms>\n\n## Studiengang  und Semester\n\n### Wirtschaftsinformatik 3. Semester\n\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n### Ich habe bisher kaum Erfahrung mit Softwareentwicklung. Meine bisherigen Erfahrungen liegen eher im Bereich Verkauf und sozialer Tätigkeiten. Meine Motivation, diesen Studiengang zu absolvieren, ist meine Faszination für technische Themen und Informationen. Ich möchte mehr darüber lernen, wie Software entwickelt wird und wie technische Lösungen entstehen.\n\n\n## Das erwarte ich von der Veranstaltung\n\n### Ich erwarte von der Verantstaltungen, dass die Grundlagen der Softwareentwicklung besser verstehen, gleichzeitig möchte gerne die praktische Anwendung mit Git und Github Programm lernen und vor allem wie man gemeinsam an Sorfwareprojekt arbeitet,weil ich bisher noch keine Erfahrung damit habe.\n\n\n"
+  },
+  {
+    "benutzer": "datr03",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 5. Semester",
+    "profil": "https://github.com/datr03",
+    "markdown": "# Steckbrief datr03\n\n<!-- Beispiel mit einem erfundenen Kürzel — so kann Ihr Steckbrief aussehen. -->\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nProgrammieren vorallem mit Java, Flutter. Webbasierte Projekte mit JavaScript. WipeCoding von mehreren WebApps.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte die Grundlagen und wichitgsten Anforderungen für ein Softwareprojekt erlernen um in Zukunft auch für eigene Projekte das Knowledge zu haben."
+  },
+  {
+    "benutzer": "davn68",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 5. Semester",
+    "profil": "https://github.com/davn68",
+    "markdown": "# Steckbrief davn68\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nEinführung in die Programmierung bestanden\n\n## Das erwarte ich von der Veranstaltung\n\ndas ich dieses Modul bestehe!\n\n"
+  },
+  {
+    "benutzer": "dhfn1611",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/dhfn1611",
+    "markdown": "# Steckbrief <kürzel>\n\n## Studiengang und Semester\nWirtschaftsinformatik 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…Projektmanagement bei Siemens \n\n## Das erwarte ich von der Veranstaltung\n\n…Aktuelle Themen besprechen und ein tiefers verständnis für Software\n"
+  },
+  {
+    "benutzer": "div",
+    "studiengang": "Wirschaftinformatik 5. Semester",
+    "profil": "https://github.com/div",
+    "markdown": "# Steckbrief <div>\n\n ## Studiengang und Semester\n \n Wirschaftinformatik 5. Semester\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n\nIm Rahmen meines Studiums konnte ich bereits praktische Erfahrungen in der Softwareentwicklung sammeln. Dabei habe ich mich insbesondere mit der Entwicklung von Webanwendungen, der Datenbankverwaltung und der strukturierten Umsetzung von Softwareprojekten beschäftigt.\n\nEin wichtiger Bestandteil meiner bisherigen Erfahrungen ist das Hochschulprojekt **SkillMatch**. Gemeinsam mit meinem Projektteam habe ich an der Entwicklung einer Webanwendung gearbeitet, die Unternehmen bei der passenden Zuordnung von Mitarbeitenden zu Projekten unterstützt. Mithilfe eines Matching-Scores werden die vorhandenen Kompetenzen der Mitarbeitenden mit den Anforderungen eines Projekts verglichen.\n\nWährend dieses Projekts konnte ich Erfahrungen mit verschiedenen Technologien und Werkzeugen sammeln, darunter **PHP, MariaDB, Docker, Git, GitHub und APIs**. Darüber hinaus habe ich mich mit der Analyse und Dokumentation von Softwareanforderungen, der Erstellung von Anwendungsfällen sowie der Modellierung von Softwarearchitekturen beschäftigt.\n\nNeben SkillMatch habe ich bereits eigene Webseiten erstellt und mich dabei mit den Grundlagen der Webentwicklung beschäftigt. Dazu gehören insbesondere die Strukturierung von Webseiten mit **HTML**, die Gestaltung mit **CSS** und die Umsetzung interaktiver Funktionen mit **JavaScript**.\n\nDurch diese praktischen Arbeiten konnte ich mein Verständnis für die Zusammenarbeit zwischen Frontend, Backend und Datenbanken erweitern.\n\nZusätzlich habe ich Erfahrungen mit der Planung und Dokumentation von Softwareprojekten gesammelt. Dazu zählen die Erstellung technischer Spezifikationen, die Beschreibung von Anwendungsfunktionen sowie die Darstellung von Systemabläufen durch Diagramme.\n\nMeine bisherigen Erfahrungen haben mir geholfen, sowohl meine technischen Fähigkeiten als auch mein Verständnis für die strukturierte Entwicklung von Softwarelösungen weiterzuentwickeln. Besonders interessiere ich mich für die Webentwicklung, die Entwicklung datenbankgestützter Anwendungen und die praktische Umsetzung neuer Softwareideen.\n…\n\n## Das erwarte ich von der Veranstaltung\nVon der Lehrveranstaltung Softwaretechnik erwarte ich, dass ich meine bisherigen praktischen Erfahrungen in der Softwareentwicklung erweitern und vertiefen kann. Besonders möchte ich lernen, wie komplexe Softwareprojekte strukturiert geplant, entwickelt und getestet werden. Außerdem möchte ich meine Kenntnisse in der Softwarearchitektur, der Qualitätssicherung und der Teamarbeit verbessern. Mein Ziel ist es, zukünftig nicht nur funktionierende Anwendungen zu entwickeln, sondern auch sauberen, wartbaren und professionell strukturierten Code zu schreiben.\n…\n"
+  },
+  {
+    "benutzer": "dlm28",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/dlm28",
+    "markdown": "# Steckbrief DLM28\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n… Java in der Oberstufe, Einführung in die Programmierung und AD \n\n## Das erwarte ich von der Veranstaltung\n\n…Verbesserung der Programmierskills und Perspektiven durch Ki einsatz\n"
+  },
+  {
+    "benutzer": "dmal2004",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3.Semester",
+    "profil": "https://github.com/dmal2004",
+    "markdown": "# Steckbrief dmal2004\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nbisschen Java, aus dem ersten Semeste\n\n## Das erwarte ich von der Veranstaltung\n\nErweiterung meines jetzigen Standes\n"
+  },
+  {
+    "benutzer": "dmmh1710",
+    "studiengang": "Wirtschaftsinformatik Semester 3",
+    "profil": "https://github.com/dmmh1710",
+    "markdown": "# Steckbrief <dmmh1710>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik Semester 3\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe keine bisherige Erfahrung.\n\n## Das erwarte ich von der Veranstaltung\n\nKommunikation und gute vorbereitung auf die Prüfung.\n"
+  },
+  {
+    "benutzer": "dotrung1998",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/dotrung1998",
+    "markdown": "# Steckbrief dotrung1998\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nProgrammieren 1 und 2 in Java, dazu ein kleines Projekt mit HTML, CSS und\nJavaScript für eine Vereinsseite. Git habe ich bisher nur zum Klonen fremder\nRepositories benutzt, Branches und Pull Requests sind neu für mich.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte verstehen, wie ein Softwareprojekt von der ersten Notiz bis zum\nBetrieb läuft und welche Rolle die Spezifikation dabei spielt. Außerdem will ich\nsicher im Umgang mit Git und GitHub werden, damit ich Änderungen im Team\nnachvollziehbar festhalten kann.\n"
+  },
+  {
+    "benutzer": "dsc",
+    "studiengang": "Wirtschaftsinformatik B.Sc. 3. Semester",
+    "profil": "https://github.com/dsc",
+    "markdown": "# Steckbrief <dsc>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc. 3. Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nProgrammieren 1 mit Java. Entwicklungen in Microsoft Power Automate sowie Power Apps. Erstellen kleiner Javascript Scripte. Experiementieren mit Python. \n\n## Das erwarte ich von der Veranstaltung\n\nIch erhoffe mir, weitere Konzepte der Softwareentwicklung zu erlernen, sowie die ersten Versuche mit Github weiter zu vertiefen.\nEbenfalls hoffe ich auf eine angenehme Veranstaltung.\n"
+  },
+  {
+    "benutzer": "dsch",
+    "studiengang": "Wirtschaftsinformatik, 12. Semester",
+    "profil": "https://github.com/dsch",
+    "markdown": "# Steckbrief dsch\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 12. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n   Praktische Erfahrung im DevOps-Umfeld, vor allem mit CI/CD-Pipelines, sowie Erfahrung mit Microsoft Azure. Git habe ich bisher eher nebenbei genutzt.\n\n## Das erwarte ich von der Veranstaltung\n\n   Ich möchte Git und GitHub sicher und sauber im Team einsetzen können und die Methoden der Softwaretechnik von Anforderungen bis Test strukturiert kennenlernen.\n"
+  },
+  {
+    "benutzer": "dszp",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 5. Semester",
+    "profil": "https://github.com/dszp",
+    "markdown": "# Steckbrief dszp\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nEinführung in die Programmierung mit Java.\n\n## Das erwarte ich von der Veranstaltung\n\nVon der Veranstaltung erwarte ich, fundiertes und tieferes Wissen über Softwareentwicklung zu erlangen und den Umgang mit Git und GitHub zu lernen."
+  },
+  {
+    "benutzer": "ecib",
+    "studiengang": "Organisations & IT-Sicherheit",
+    "profil": "https://github.com/ecib",
+    "markdown": "# Steckbrief ecib\n\n## Studiengang und Semester\n\nOrganisations & IT-Sicherheit\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nGrundkenntnisse Java durch IT-Fachabi und 1/2 Semester.\nGrundkenntnisse Webentwicklung (HTML, CSS, JS, PHP)\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte merh Technisches verständnis mir an eignen."
+  },
+  {
+    "benutzer": "ekes",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/ekes",
+    "markdown": "# Steckbrief ekes\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nProgrammieren 1 und 2 in Java, ein kleines Python-Skript für die Vereinskasse. Mit Git habe ich bisher nicht gearbeitet.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte verstehen, wie aus einer Idee ein Softwareprojekt wird, an dem\nmehrere Personen gleichzeitig arbeiten können."
+  },
+  {
+    "benutzer": "emalj",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 7. Semester",
+    "profil": "https://github.com/emalj",
+    "markdown": "# Steckbrief emalj\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 7. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n- Hochschulmodule PRG, AD, DevOps, kleinere Hobbyprojekte, unter anderem kleines Spiel in Unity programmiert\n\n## Das erwarte ich von der Veranstaltung\n\n- Theoretisches und Praktisches Wissen in der Softwaretechnik erweitern\n- Klausur bestehen\n- Lernen, Beschreibungen und Anforderungen richtig zu lesen und zu verstehen.\n"
+  },
+  {
+    "benutzer": "emrano",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/emrano",
+    "markdown": "# Steckbrief emrano\n\n## Studiengang und Semester\nWirtschaftsinformatik B.Sc., 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nPG, BSR, AD, JS, PY\n…\n\n## Das erwarte ich von der Veranstaltung\nSpaß und erste Erfahrungen in der Softwareentwicklung sammeln. Zusätzlich wissen wie man gut organisierte Dokumentationen schreibt.\n…\n"
+  },
+  {
+    "benutzer": "en7-mj",
+    "studiengang": "Studiengang nicht angegeben",
+    "profil": "https://github.com/en7-mj",
+    "markdown": "# Steckbrief <en7-mj>\n\n## Studiengang und Semester\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nBisher keine Erfahrungen mit Softwareentwicklung \n\n\n## Das erwarte ich von der Veranstaltung\nDie Grundlagen der Softwareentwicklung effizient zu lernen und das Gelernte als Softwareprojekt in einer selbst gewählten Gruppe umzusetzen.\n"
+  },
+  {
+    "benutzer": "ezen",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/ezen",
+    "markdown": "# Steckbrief ezen\n\n## Studiengang und Semester\nWirtschaftsinformatik 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe im ersten Semester Einführung in die Programmierung bestanden und bin jetzt dabei mich mit Git und GitHub anzufreunden\n\n## Das erwarte ich von der Veranstaltung\nDass ich das Prinzip dahinter verstehe und selber anwenden kann "
+  },
+  {
+    "benutzer": "Fahm",
+    "studiengang": "Wirtschaftsinformatik B.Sc. im. Semester",
+    "profil": "https://github.com/Fahm",
+    "markdown": "# Steckbrief FAhm\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc. im. Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe erste Grundkenntnisse in Java, HTML, CSS und SQL, möchte meine Kenntnisse aber noch weiter vertiefen\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man Softwareprojekte strukturiert umsetzt und mit Git und GitHub im Team zusammenarbeitet.\n"
+  },
+  {
+    "benutzer": "flk",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/flk",
+    "markdown": "# Steckbrief flk\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch mache das bereits beruflich, angefangen mit Lua zu Java zu C# zu Python\n\n## Das erwarte ich von der Veranstaltung\n\nGit korrekt kennenzulernen und in der Zukunft mit einem Team zu nutzen\n"
+  },
+  {
+    "benutzer": "fortnitepro",
+    "studiengang": "Organisations- und IT-Sicherheit 3. Semester",
+    "profil": "https://github.com/fortnitepro",
+    "markdown": "# Steckbrief fortnitepro\n\n## Studiengang und Semester\nOrganisations- und IT-Sicherheit 3. Semester\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nAlgorithmen und Datenstrukturen und Einführung in die Programmierung,\nsowie ein kleines Python-Programm Programm zur Berechnung und optimierung meiner Fabriken in Satisfactory. (in zusammenarbeit mit Claude)\n\n\n## Das erwarte ich von der Veranstaltung\nMehr verständnis dafür wie man Software-Systeme systematisch und effizient entwirft, entwickelt und wartet.\n\n"
+  },
+  {
+    "benutzer": "fpz",
+    "studiengang": "Ich studiere im 5. Semester Softwaretechnik.",
+    "profil": "https://github.com/fpz",
+    "markdown": "# Steckbrief <fpz>\n\n## Studiengang und Semester\nIch studiere im 5. Semester Softwaretechnik.\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIm Rahmen meines Studiums habe ich bereits erste Erfahrungen\nmit der Softwareentwicklung gesammelt. Ich habe mich mit\nverschiedenen Programmiersprachen und der Entwicklung\nkleiner Anwendungen beschäftigt.\n\n\n## Das erwarte ich von der Veranstaltung\nIch möchte meine Kenntnisse in Git und GitHub vertiefen\nund die Zusammenarbeit in Softwareprojekten besser verstehen.\n"
+  },
+  {
+    "benutzer": "hams",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/hams",
+    "markdown": "# Steckbrief hams\n\n## Wirtschaftsinformatik, 3. Semester\n\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nnoch keine Erfahrung, nur die Grundlagen von Programmieren mit Java\n\n## Das erwarte ich von der Veranstaltung\nEin besseres Verständnis von coden zu erlangen und vielleicht irgendwann in der Lage sein können eigene Games zu codieren\n\n"
+  },
+  {
+    "benutzer": "hfdr12",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/hfdr12",
+    "markdown": "# Steckbrief hfdr12\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nBisher habe ich erste Erfahrungen mit Java gesammelt. Ich habe einfache Programme geschrieben und dabei Grundlagen wie Variablen, Bedingungen, Schleifen, Methoden und Klassen kennengelernt. Mit Git und gemeinsamer Softwareentwicklung habe ich bisher noch wenig Erfahrung.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte, dass ich die Grundlagen der Softwareentwicklung besser verstehe und lerne, größere Programme strukturiert zu planen und umzusetzen. Außerdem möchte ich den Umgang mit Git und GitHub lernen und verstehen, wie mehrere Personen gemeinsam an einem Softwareprojekt arbeiten.\nIch möchte dabei auch lernen, Änderungen zuverlässig mit Git zu verwalten.\n\n"
+  },
+  {
+    "benutzer": "hjri",
+    "studiengang": "3 Semester Wirtschaftsinformatik",
+    "profil": "https://github.com/hjri",
+    "markdown": "# Steckbrief <hjri>\n\n## Studiengang und Semester\n\n3 Semester Wirtschaftsinformatik\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "HussainButt7",
+    "studiengang": "Wirtschaftsinformatik und Semester 3",
+    "profil": "https://github.com/HussainButt7",
+    "markdown": "# Steckbrief <HussainButt7>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik und Semester 3\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "iaa",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/iaa",
+    "markdown": "# Steckbrief iaa\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nVor dem Studium habe ich eine Ausbildung zum Informationstechnischen Assistenten abgeschlossen und davor Informatik studiert (nicht abgeschlossen). Neben Grundlagen in Java, SQL und Git baue ich vor allem  gerne eigene Projekte und erstelle Prototypen über Vibecoding.\n\n## Das erwarte ich von der Veranstaltung\n\nEine gute Einführung, sowie ggf kleine Projekte bauen zu können und mehr oder weniger ein tieferes Verständnis über die Softwareentwicklung zu erhalten. "
+  },
+  {
+    "benutzer": "iesp",
+    "studiengang": "Wirtschaftsinformatik im 3.Semester",
+    "profil": "https://github.com/iesp",
+    "markdown": "# Steckbrief iesp\n\n## Studiengang und Semester\n\nWirtschaftsinformatik im 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bisher nur in Java Erfahrungen gesammelt.\n\n## Das erwarte ich von der Veranstaltung\n\nIch habe keine besonderen Erwartungen, hoffe jedoch, dass mich die Veranstaltung ausreichend interessiert und mir somit das Lernen leichter fällt.\n"
+  },
+  {
+    "benutzer": "ilias04j",
+    "studiengang": "Wirtschaftsinformatik im 5.Semester",
+    "profil": "https://github.com/ilias04j",
+    "markdown": "# Steckbrief <ilias04j>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik im 5.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nKeine Erfahrung\n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte von der Veranstaltung, dass mir die Grundlagen, aber auch weitere wichtige Aspekte der Softwareentwicklung vermittelt werden. Zudem das verstehen und gegebenenfalls vertiefen von GitHub.\n"
+  },
+  {
+    "benutzer": "ivlbs",
+    "studiengang": "Ich studiere Wirtschaftsinformatik im 3. Semester.…",
+    "profil": "https://github.com/ivlbs",
+    "markdown": "# Steckbrief <ilbs>\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik im 3. Semester.…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe keine Erfahrung mit Softwareenticklung\n\n## Das erwarte ich von der Veranstaltung\n\nDas es verständlich und machbar sein wird.\n\n\n\n\n\n"
+  },
+  {
+    "benutzer": "IY69",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/IY69",
+    "markdown": "# Steckbrief <IY69>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nErste Erfahrungen in Java aus den Vorlesungen, Git ist noch neu für mich.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man im Team Software entwickelt und Git richtig nutzt. \n"
+  },
+  {
+    "benutzer": "janp",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/janp",
+    "markdown": "# Steckbrief janp\n\n## Studiengang und Semester\nWirtschaftsinformatik B.Sc., 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe etwas Erfahrung, aber nicht übermäßig.\nIch habe Vorkenntnisse in Java, Python, C, C++ und einige andere\n…\n\n## Das erwarte ich von der Veranstaltung\nIch erwarte die Grundlagen agiler Arbeitsmethoden wie Scrum und Kanban kennenzulernen und wie man im Team gemeinsam Softwareprojekte plant, entwickelt und umsetzt.\n…\n"
+  },
+  {
+    "benutzer": "jat01",
+    "studiengang": "Wirtschaftsinformatik 5. Semester",
+    "profil": "https://github.com/jat01",
+    "markdown": "# Steckbrief <kürzel>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nSchlechte (wirklich sehr schlechte...)\n\n## Das erwarte ich von der Veranstaltung\n\nDie Softwareentwicklung von der Planung bis in die Praxis verstehen. Maybe sogar etwas lanfristig lernen, fingers crossed. \n"
+  },
+  {
+    "benutzer": "javu",
+    "studiengang": "Wirtschaftsinformatik (M.Sc.) 1. Semester",
+    "profil": "https://github.com/javu",
+    "markdown": "# Steckbrief <javu>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik (M.Sc.) 1. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nMeine bisherige Erfahrungen sind eher im konzeptionellen und kommerziellen Bereich.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte ein technischen Verständnis für Softwareentwicklung aufbauen.\n"
+  },
+  {
+    "benutzer": "jemy",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 6. Semester",
+    "profil": "https://github.com/jemy",
+    "markdown": "# Steckbrief EMLR55 (Jemy)\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 6. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nNoch keine: bisher habe ich Software nur benutzt und mich gelegentlich raigebaiten lassen. 😂\n\n## Das erwarte ich von der Veranstaltung\n\n- Theoretische Grundlagen vertiefen und in praktischen Aufgaben anwenden.\n- Die Prfüung bestehen xD\n- Viel Spaß am lernen\n"
+  },
+  {
+    "benutzer": "jk04",
+    "studiengang": "Witschaftsinformatik, 3",
+    "profil": "https://github.com/jk04",
+    "markdown": "# Steckbrief <jk04>\n\n## Studiengang und Semester\nWitschaftsinformatik, 3\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nHab unteranderem MacOS, Windows und Linux entwickelt falls ihnen das etwas sagt,\n…\n\n## Das erwarte ich von der Veranstaltung\nviel spaß und freude!!\n…\n"
+  },
+  {
+    "benutzer": "jp26",
+    "studiengang": "ich studiere Wirtschaftsinformatik im 3. Semester",
+    "profil": "https://github.com/jp26",
+    "markdown": "# Steckbrief <jp26>\n\n## Studiengang und Semester\n\nich studiere Wirtschaftsinformatik im 3. Semester\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nprogrammier Erfahrung mit Java\n\n## Das erwarte ich von der Veranstaltung\n\nich erwarte spannende Einblicke in die Softwareentwicklung und viel Praxis"
+  },
+  {
+    "benutzer": "jsug",
+    "studiengang": "Organisations- und IT-Sicherheit B.Sc., 1, Semester",
+    "profil": "https://github.com/jsug",
+    "markdown": "# Steckbrief jsug\n\n## Studiengang und Semester\nOrganisations- und IT-Sicherheit B.Sc., 1, Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nEin bisschen Python, ein kleines bisschen Haskell\n…\n\n## Das erwarte ich von der Veranstaltung\nIch möchte mehr über Git lernen.\n…\n"
+  },
+  {
+    "benutzer": "jvng",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/jvng",
+    "markdown": "# Steckbrief <jvng>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nNur einfürung in die Programmierung.\n…\n\n## Das erwarte ich von der Veranstaltung\n\nTiefgreifenderes Wissen über SW und bessere Kenntnisse zu Github;-("
+  },
+  {
+    "benutzer": "kraz",
+    "studiengang": "Wirtschaftsinformatik B.sc 3.semester",
+    "profil": "https://github.com/kraz",
+    "markdown": "# Steckbrief kraz\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.sc\n3.semester\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe bisher kleinere Projekte in Python und Java umgesetzt und arbeite gerade an meiner ersten App mit Flutter.\n## Das erwarte ich von der Veranstaltung\nIch möchte lernen, wie man Software im Team strukturiert plant, testet und wartbar entwickelt.\n"
+  },
+  {
+    "benutzer": "lebr",
+    "studiengang": "Wirtschaftsinformatik B.Sc. 3 Semester",
+    "profil": "https://github.com/lebr",
+    "markdown": "# Steckbrief lebr\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc. 3 Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nLeider noch nicht viel Erfahrung gesammelt, aber das wird sich in Zukunft bestimmt ändern.\n\n## Das erwarte ich von der Veranstaltung\n\nIn die Welt der Softwaretechnik eizutauchen."
+  },
+  {
+    "benutzer": "lkrs",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/lkrs",
+    "markdown": "# Steckbrief lkrs\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nich habe bereits erste Erfahrungen mit der Programmiersprache Java sammeln können\n\n## Das erwarte ich von der Veranstaltung\n\nIch würde gerne verstehen wollen, wie Softwareprojekte funktionieren und wie diese organisiert sind\n"
+  },
+  {
+    "benutzer": "lom",
+    "studiengang": "Wirtschaftsinformatik 3",
+    "profil": "https://github.com/lom",
+    "markdown": "# Mein Steckbrief\n\nName: Lawand Omar\n\nStudiengang: Wirtschaftsinformatik\n\nSemester: 3\n\nHobbys:Fußball\nLieblingssport: Fußball\n"
+  },
+  {
+    "benutzer": "Lpr",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3. Semester",
+    "profil": "https://github.com/Lpr",
+    "markdown": "# Steckbrief Lorenz\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc \n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nEntwichlungsabteilungsleiter bei der NASA\n\n## Das erwarte ich von der Veranstaltung\n\nDas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene meines bisherigens Wissensstandes bringt.\n"
+  },
+  {
+    "benutzer": "lpr2",
+    "studiengang": "Wirtschaftsinformatik B.Sc 9. Semester",
+    "profil": "https://github.com/lpr2",
+    "markdown": "# Steckbrief leroghost\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc \n9. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nErfahrungen in der Cross-Platform-App-Entwicklung mit Flutter & Dart, Backend-Anbindungen (z. B. Firebase) sowie ABAP-Programmierung. Zudem fundierte Praxis im E-Commerce/Web-Bereich und Erstellung von Automatisierungs-Workflows. Erste Handgriffe mit Git und GitHub.\n\n## Das erwarte ich von der Veranstaltung\n\nDas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene meines bisherigens Wissensstandes bringt.\n"
+  },
+  {
+    "benutzer": "lswl60",
+    "studiengang": "Wirtschaftsinformatik B.Sc. 3. Semester",
+    "profil": "https://github.com/lswl60",
+    "markdown": "# Steckbrief lswl60\n\n## Studiengang und Semester\nWirtschaftsinformatik B.Sc.\n3. Semester\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "mabl",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 7. Semester",
+    "profil": "https://github.com/mabl",
+    "markdown": "# Steckbrief mabl\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 7. Semester\n\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nJava kenne ich aus PG, Python habe ich in Projekten eingesetzt.\nÜber ein Wahlpflichtmodul habe ich außerdem erste Erfahrungen mit SAP gesammelt.\nGitHub habe ich in Projekt 1 und 2 sowie in weiteren Projekten bereits genutzt.\n\n## Das erwarte ich von der Veranstaltung\n\nIch wünsche mir durch die Veranstaltung ein besserer Verständnis darüber wie größere Softwareprojekte geplant und strukturiert werden\n"
+  },
+  {
+    "benutzer": "masalabyte",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/masalabyte",
+    "markdown": "# Steckbrief <masalabyte>\n\n## Studiengang und Semester\nWirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nVor dem Beginn des Studiengangs habe ich den Programmiervorkurs besucht und im 1. Semester das Modul \"Einführung in die Programmierung\" erfolgreich absolviert.\nIm 2. Semester habe ich mich im Modul \"Algorithmen und Datenstrukturen\" mit vertiefenden Konzepten der Porgrammierung auseinandergesetzt. \n\n## Das erwarte ich von der Veranstaltung\nIch möchte verstehen, wie man im Team Softwareprojekte entwickelt und wie man Tools wie Git und GitHub praxisnah nutzt.\n\n*Ergänzug im Browser :)*\n"
+  },
+  {
+    "benutzer": "maxbarrosschauer",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/maxbarrosschauer",
+    "markdown": "# Steckbrief <maxbarrosschauer>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "mbgrn04",
+    "studiengang": "Wirtschaftsinformatik, 5. Semester",
+    "profil": "https://github.com/mbgrn04",
+    "markdown": "# Steckbrief <mbgrn04>\n\n## Studiengang und Semester\nWirtschaftsinformatik, 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nMeine bisherigen habe ich usschließlich im Studium gesammelt.\n\n\n## Das erwarte ich von der Veranstaltung\nIch möchte meine Kenntnisse in der Softwareentwicklung erweitern. Dabei habe ich erste Grundlagen der Programmierung kennengelernt. Außerdem möchte ich praktische Erfahrungen in der Softwareentwicklung sammeln.\n"
+  },
+  {
+    "benutzer": "mduc",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/mduc",
+    "markdown": "# Steckbrief mduc\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nGrundlagen der Programmierung aus dem Studium.\nErste Erfahrungen mit Git sammle ich in dieser Übung.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie Softwareprojekte im Team geplant und umgesetzt\nwerden, und Werkzeuge wie Git sicher im Alltag einsetzen können. Außerdem interessiert mich, wie aus Anforderungen fertige Software wird.\n"
+  },
+  {
+    "benutzer": "meq",
+    "studiengang": "Organisations- und IT-Sicherheit im 3. Semester",
+    "profil": "https://github.com/meq",
+    "markdown": "# Steckbrief <meq>\n\n## Studiengang und Semester\n\nOrganisations- und IT-Sicherheit im 3. Semester\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch interessiere mich besonders für Cybersecurity, insbesondere SOC und Cloud Security. Ich beschäftige mich mit den Grundlagen und möchte mein technisches Wissen Schritt für Schritt erweitern. Praktische Erfahrungen in der Softwareentwicklung möchte ich im Rahmen der Veranstaltung sammeln.\n…\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man Softwareprojekte strukturiert bearbeitet. Ich möchte außerdem lernen, wie man Git in Softwareprojekten einsetzt.\n…\n"
+  },
+  {
+    "benutzer": "mf23",
+    "studiengang": "Ich studiere Oragnisations-und It-Sicherheit (B.A.) an der THM und befinde mich im 3. Fachsemester.",
+    "profil": "https://github.com/mf23",
+    "markdown": "# Steckbrief mf23\n\n## Studiengang und Semester\nIch studiere Oragnisations-und It-Sicherheit (B.A.) an der THM und befinde mich im 3. Fachsemester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nBisher habe ich erste Kenntnisse in der Informatik durch die Module Programmieren 1, Technische Informatik 1 und Praktische Informatik 1 erworben. Mit Git und GitHub habe ich bisher noch keine Erfahrung.\n## Das erwarte ich von der Veranstaltung\nIch wünsche mir, dass die Vorlesung genauso interessant, abwechslungsreich und unterhaltsam weitergeht wie heute. Die heutige Vorlesung war mit Abstand eine der unterhaltsamsten Vorlesungen, die ich bisher an der THM besucht habe.\n"
+  },
+  {
+    "benutzer": "mjab",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/mjab",
+    "markdown": "# Steckbrief mjab\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe im Rahmen des Studiums an der THM Erfahrungen sammeln können.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte meine Programmierkenntnisse vertiefen und lernen, wie man gemeinsam im Team Softwareprojekte entwickelt.\n"
+  },
+  {
+    "benutzer": "mjas",
+    "studiengang": "Wirtschaftsinformatik, 5. Semester",
+    "profil": "https://github.com/mjas",
+    "markdown": "# Steckbrief mjas\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe in Studienprojekten an Webanwendungen gearbeitet und dabei Erfahrungen mit Git, GitHub, PHP und Docker gesammelt.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, Softwareprojekte besser zu planen und gemeinsam im Team zu entwickeln. Außerdem möchte ich sicherer im Umgang mit Git und GitHub werden.\n"
+  },
+  {
+    "benutzer": "MK",
+    "studiengang": "Wirtschaftsinformatik B.sc. 3. Semester",
+    "profil": "https://github.com/MK",
+    "markdown": "# Steckbrief <MK>\n\n## Studiengang und Semester\nWirtschaftsinformatik B.sc. 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "mken",
+    "studiengang": "wirtschaftsinformatik, 3. semester ,Thm Friedberg",
+    "profil": "https://github.com/mken",
+    "markdown": "# Steckbrief mken\n\n## Studiengang und Semester\nwirtschaftsinformatik, 3. semester ,Thm Friedberg\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nerste grundlagen der Programmierung(java) aus den ersten Semestern\n\n## Das erwarte ich von der Veranstaltung\nzu lernen, wie theoretische konzepte der wirtschaftsinformatik in echten projekten angewendet werden \n"
+  },
+  {
+    "benutzer": "mkon",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3",
+    "profil": "https://github.com/mkon",
+    "markdown": "# Steckbrief <mkon>\n\n## Studiengang und Semester\nStudiengang: Wirtschaftsinformatik B.Sc\nSemester: 3\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe erste Erfahrungen mit der Programmierung in Java gesammelt.\n\n## Das erwarte ich von der Veranstaltung\nIch erwarte von der Veranstaltung, Kenntnisse in der Softwareentwicklung zu sammeln und zu erweitern."
+  },
+  {
+    "benutzer": "mks24",
+    "studiengang": "Organisations- und IT-Sicherheit 3. Semester",
+    "profil": "https://github.com/mks24",
+    "markdown": "# Steckbrief <mks24>\n\n## Studiengang und Semester\n\nOrganisations- und IT-Sicherheit 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nEinführung in die Programmierung\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man die Softwareprojekte umsetzt\n"
+  },
+  {
+    "benutzer": "mnag",
+    "studiengang": "Organisations & IT-Sicherheit",
+    "profil": "https://github.com/mnag",
+    "markdown": "# Steckbrief mnag\n\n## Studiengang und Semester\n\nOrganisations & IT-Sicherheit\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nGrundkenntnisse Java durch IT-Fachabi und 1/2 Semester.\nGrundkenntnisse Webentwicklung (HTML, CSS, JS, PHP)\n\n## Das erwarte ich von der Veranstaltung\n\nDas erlernen der allgemeinen Handhabung von Softwareprojekten. Kenntniserweiterung in diesem Gebiet.\n"
+  },
+  {
+    "benutzer": "mosm",
+    "studiengang": "Wirtschaftsinformatik und ich bin im 5. Semester",
+    "profil": "https://github.com/mosm",
+    "markdown": "# Steckbrief mosm\n\n## Studiengang und Semester\nWirtschaftsinformatik und ich bin im 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nBackend Entwicklung mit Java-Spring(Rest-Api und andere kleine Projekte)\n\n## Das erwarte ich von der Veranstaltung\n\nlernen wie man effektiv im Team aufgaben delegiert und bewältigt. wie man ein Projekt von vorne bis hinten gestaltet.\nMeine Kenntnisse in Github vertiefen und eine professionelle Arbeitsweise anlernen.\n"
+  },
+  {
+    "benutzer": "mpal",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/mpal",
+    "markdown": "# Steckbrief mpal\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nAusbildung in Java, C#, Phyton.\nBeruflich in PL/SQL, Java.\nSVN als Versionsverwaltung.\n\n## Das erwarte ich von der Veranstaltung\n\nNeues theoretisches Wissen\n"
+  },
+  {
+    "benutzer": "mskk15",
+    "studiengang": "Wirtschaftsinformatik, 3.Semester",
+    "profil": "https://github.com/mskk15",
+    "markdown": "# Steckbrief <mskk155>\n\n## Studiengang und Semester\nWirtschaftsinformatik, 3.Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nKeine erfahrungen in der Softwareentwicklung.Erste Grundlagen im Programmieren habe ich bereits in Java kennengelernt.\n…\n\n## Das erwarte ich von der Veranstaltung\nDie Grundlagen der Softwareentwichlung besser verstehen und lernen.\nUmgang mit Git, GitHub ubd Visual Studio Code lernen.\n…\n"
+  },
+  {
+    "benutzer": "mu",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3. Semester",
+    "profil": "https://github.com/mu",
+    "markdown": "## Steckbrief Melissa\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc\n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nErfahrungen im Kurs von Einführung in die Programmierung im 1. Semester\n\n## Das erwarte ich von der Veranstaltung\n\nNeues Wissen zum Thema Softwaretechnik erlangen."
+  },
+  {
+    "benutzer": "mw",
+    "studiengang": "Ich studiere Wirtschaftsinformatik im Bachelor im 5. Semester.",
+    "profil": "https://github.com/mw",
+    "markdown": "# Steckbrief mw\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik im Bachelor im 5. Semester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bisher erste Erfahrungen mit der Programmierung im Studium gesammelt und möchte meine Kenntnisse in der Softwareentwicklung weiter vertiefen.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte von der Veranstaltung, dass ich lerne, wie Softwareprojekte geplant, entwickelt und organisiert werden. Außerdem möchte ich meine praktischen Kenntnisse verbessern und den Umgang mit Git und GitHub besser verstehen.\n"
+  },
+  {
+    "benutzer": "my55",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/my55",
+    "markdown": "# Steckbrief my55\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nKleine anwendungsaufgaben implementieren und code lesen sowie verstehen \n\n## Das erwarte ich von der Veranstaltung\n\nMeine unsicherheit in der in der Programmierungen loswerden \n"
+  },
+  {
+    "benutzer": "nblh",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3. Semester",
+    "profil": "https://github.com/nblh",
+    "markdown": "# Steckbrief nblh\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc \n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nDie Entwicklung mehrerer Applikationen. \n\n## Das erwarte ich von der Veranstaltung\n\nDas Lernen von besserer Strukturierung von Software(-projekten) und Themen / Punkte, die ich persoenlich nicht kenne / mir fehlen.\n"
+  },
+  {
+    "benutzer": "ngh",
+    "studiengang": "Wirtschaftsinformatik, 5. Semester",
+    "profil": "https://github.com/ngh",
+    "markdown": "# Steckbrief ngh\n\n## Studiengang und Semester\nWirtschaftsinformatik, 5. Semester\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n- Gruppenprojekt „Restitut“ (App zur Katastrophenkoordination):\n  Next.js im Frontend, PostgreSQL, Docker. Organisiert über GitLab und Jira.\n  Meine Rolle war Qualitätssicherung; dabei habe ich vor allem an API-Design,\n  Schnittstellendokumentation und Anforderungsdokumenten (Volere) gearbeitet.\n- DevOps-Modul: Aufbau einer CI/CD-Pipeline im 5er-Team, meine Rolle war\n  Softwareentwicklung mit Java/Spring Boot im Backend.\n\n## Das erwarte ich von der Veranstaltung\n- Git und GitHub sicher anwenden, also Branches, Commits und Pull Requests,\n  sodass ich im Team ohne Unsicherheit damit arbeiten kann.\n- Verstehen, wie Softwareprojekte strukturiert geplant und umgesetzt werden,\n  von den Anforderungen über Entwurf und Modellierung bis zum Testen.\n- Methoden kennenlernen, die ich als Wirtschaftsinformatiker in der Schnittstelle\n  zwischen Fachseite und Entwicklung einsetzen kann.\n"
+  },
+  {
+    "benutzer": "nicolino",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/nicolino",
+    "markdown": "# Steckbrief nicolino\n\n## Studiengang und Semester\nWirtschaftsinformatik B.Sc., 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nPG, AD, BSRN\n…\n\n## Das erwarte ich von der Veranstaltung\nNeue Erfahrung\n…\n"
+  },
+  {
+    "benutzer": "nko",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/nko",
+    "markdown": "# Steckbrief nko\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3. Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch kenne erste Grundlagen der Programmierung aus der Schule oder dem ersten Semester\n\n## Das erwarte ich von der Veranstaltung\n\nDie Grundlagen von Git, GitHub und noch mehr über Softwaretechnik\nich bin daran schon gespannt\n"
+  },
+  {
+    "benutzer": "nly50",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/nly50",
+    "markdown": "# Steckbrief nly50\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bisher wenig Erfahrung mit Softwareentwicklung und möchte die Grundlagen kennenlernen und lernen, eigene Programme zu entwickeln.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie Softwareentwicklung in der Praxis funktioniert und wie man gemeinsam an Projekten arbeitet. Außerdem möchte ich den Umgang mit Git und GitHub besser verstehen.\n"
+  },
+  {
+    "benutzer": "NN",
+    "studiengang": "Wirtschaftsinformatik B.sc. 3. Semester",
+    "profil": "https://github.com/NN",
+    "markdown": "# Steckbrief <kürzel>\n\n## Studiengang und Semester\nWirtschaftsinformatik B.sc. 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nWar sehr spannend ich freue mich auf mehr\n…\n\n## Das erwarte ich von der Veranstaltung\nGanz viel Input\n…\n"
+  },
+  {
+    "benutzer": "nohl",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/nohl",
+    "markdown": "# Steckbrief nohl\n\n## Studiengang und Semester\nWirtschaftsinformatik 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nJava\n\n## Das erwarte ich von der Veranstaltung\nDanach ein besseres Designverständnis von Software haben"
+  },
+  {
+    "benutzer": "NUAli",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3 Semester",
+    "profil": "https://github.com/NUAli",
+    "markdown": "# Steckbrief NUAli\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc \n3 Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nKeine bisherige Erfahrung\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte die Funktionen und Features von Git und Github kennenlernen und wie man sie am besten bedient.\n"
+  },
+  {
+    "benutzer": "onzj",
+    "studiengang": "Ich studiere Wirtschaftsinformatik an der Technischen Hochschule Mittelhessen im 3. Semester.",
+    "profil": "https://github.com/onzj",
+    "markdown": "# Steckbrief onzj\n## Studiengang und Semester \nIch studiere Wirtschaftsinformatik an der Technischen Hochschule Mittelhessen im 3. Semester.\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe bereits erste Erfahrungen mit der Programmiersprache Java und der Entwicklungsumgebung Intellij IDEA gesammelt. Mit Git und GitHub habe ich bisher wenig Erfahrung.\n## Das erwarte ich von der Veranstaltung\nIch möchte lernen, wie Softwareprojekte entwickelt und organisiert werden. Besonders interessiert mich, wie man im Team arbeitet und Werkzeuge wie Git und GitHub in der Praxis verwendet.\n"
+  },
+  {
+    "benutzer": "oubou",
+    "studiengang": "Wirtschaftsinformatik 3 Semester",
+    "profil": "https://github.com/oubou",
+    "markdown": "# Steckbrief <oubou.md>\n\n## Studiengang und Semester \nWirtschaftsinformatik 3 Semester\n…\n\n## Meine bisherige Erfahrung mit Softwaretechnik \nIch habe im Studium erste Programmiererfahrung in Übungen gesammelt, vor allem mit Java.\nMit Git und GitHub habe ich noch nicht gearbeitet, deshalb ist diese Übung mein erster Einstieg in Versionsverwaltung.\n\n\n\n…\n\n## Das erwarte ich von der Veranstaltung\nIch möchte lernen, wie Softwareprojekte geplant und umgesetzt werden.\n…\n"
+  },
+  {
+    "benutzer": "pdam",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3. Semester",
+    "profil": "https://github.com/pdam",
+    "markdown": "# Steckbrief pdam\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc \n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nEntwichlungsabteilungsleiter bei der NASA.\n\n## Das erwarte ich von der Veranstaltung\n\nDas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene meines bisherigens Wissensstandes bringt.\n\n"
+  },
+  {
+    "benutzer": "peng",
+    "studiengang": "Wirtschaftsinformatik 3.Semester Bachelorg",
+    "profil": "https://github.com/peng",
+    "markdown": "# Steckbrief peng\n\n## Studiengang und Semester\n\nWirtschaftsinformatik 3.Semester Bachelorg\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nmein Onkel hat mir programmieren beigebracht\n\n## Das erwarte ich von der Veranstaltung\n\ndas altaf mo sachen zeigt\n"
+  },
+  {
+    "benutzer": "pgml",
+    "studiengang": "Ich studiere Wirtschaftsinformatik an der Technischen Hochschule Mittelhessen (THM) am Campus Friedberg und befinde mich derzeit im fünften Fachsemester.",
+    "profil": "https://github.com/pgml",
+    "markdown": "# Steckbrief pgml\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik an der Technischen Hochschule Mittelhessen (THM) am Campus Friedberg und befinde mich derzeit im fünften Fachsemester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bereits umfangreiche Erfahrungen in der Softwareentwicklung gesammelt. Während meines Studiums und verschiedener Praxisprojekte habe ich Anwendungen mit Java, Python und JavaScript entwickelt. Darüber hinaus habe ich an der Entwicklung datenbasierter Anwendungen mitgewirkt und erste Erfahrungen im Bereich Machine Learning gesammelt.\n\nBesonders interessant finde ich die Entwicklung skalierbarer Softwaresysteme sowie die Arbeit mit Cloud-Technologien. Außerdem bin ich mit agilen Entwicklungsmethoden wie Scrum und der Versionsverwaltung mit Git vertraut.\n\n## Das erwarte ich von der Veranstaltung\n\nVon der Veranstaltung Softwaretechnik erwarte ich, dass ich meine Kenntnisse über die systematische Planung, Entwicklung und Wartung komplexer Softwaresysteme vertiefen kann.\n\nBesonders interessieren mich moderne Softwarearchitekturen, agile Entwicklungsmethoden sowie die Qualitätssicherung durch automatisierte Tests. Darüber hinaus möchte ich lernen, wie Softwareprojekte effizient organisiert und im Team erfolgreich umgesetzt werden können.\n"
+  },
+  {
+    "benutzer": "pz01",
+    "studiengang": "Ich studiere Wirtschaftsinformatik an der THM in Friedberg und befinde mich im 3. Semester.",
+    "profil": "https://github.com/pz01",
+    "markdown": "# Steckbrief pz01\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik an der THM in Friedberg und befinde mich im 3. Semester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bisher erste Grundlagen der Programmierung im Studium kennengelernt. Meine praktischen Erfahrungen mit Softwareentwicklung sind noch begrenzt, aber ich möchte meine Kenntnisse weiter ausbauen.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte von der Veranstaltung, dass ich die Grundlagen der Softwareentwicklung besser verstehe und lerne, wie Softwareprojekte geplant und umgesetzt werden. Besonders möchte ich praktische Erfahrungen sammeln und den Umgang mit Git und GitHub verbessern.\n"
+  },
+  {
+    "benutzer": "qdb",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3. Semester",
+    "profil": "https://github.com/qdb",
+    "markdown": "# Steckbrief <qdb>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc \n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n"
+  },
+  {
+    "benutzer": "qho",
+    "studiengang": "Ich studiere Wirtschaftsinformatik im 3. Semester an der THM am Campus Friedberg.",
+    "profil": "https://github.com/qho",
+    "markdown": "# Steckbrief <qho>\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik im 3. Semester an der THM am Campus Friedberg.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bereits Erfahrungen in Java und SQL machen können, möchte jedoch mein Wissen in der praktischen Softwaretechnik erweitern. \n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte, dass ich meine praktischen Kenntnisse in Softwareentwicklung vertiefen kann und lernen kann Softwareprojekte umzusetzen. \n"
+  },
+  {
+    "benutzer": "real",
+    "studiengang": "Wirtschaftsinformatik, 3.Semseter",
+    "profil": "https://github.com/real",
+    "markdown": "# Steckbrief <real>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3.Semseter\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bisher wenig Erfahrung mit Softwareentwicklung und lerne die grundlagen im Studuim.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte in der Veranstaltung neue Erfahrungen sammeln, mein Wissen erweitern und mehr über Softwareentwicklung lernen. Außerdem möchte ich lernen, wie man gemeinsam an Softwareprojekten arbeitet.\n \n"
+  },
+  {
+    "benutzer": "renn",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/renn",
+    "markdown": "# Steckbrief renn\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bisher keine Erfahrung mit Softwareentwicklung und Programmieren. Ich freue mich darauf, die Grundlagen kennenzulernen und erste praktische Erfahrungen zu sammeln. \n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man Software entwickelt und mit Git und GitHub arbeitet. Außerdem möchte ich verstehen, wie man gemeinsam an Projekten arbeitet und Änderungen speichert. \nIch erwarte, dass ich durch praktische Übungen meine Programmierkenntnisse erweitere und lerne, selbständig an Softwareprojekten zu arbeiten."
+  },
+  {
+    "benutzer": "sahmad",
+    "studiengang": "Ich studiere Wirtschaftsinformatik (B.Sc.) an der THM am Campus Friedberg und befinde mich aktuell im 3. Semester.",
+    "profil": "https://github.com/sahmad",
+    "markdown": "# Steckbrief sahmad\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik (B.Sc.) an der THM am Campus Friedberg und befinde mich aktuell im 3. Semester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe im Studium erste Grundlagen der Programmierung\nkennengelernt und bereits einfache Programme geschrieben.\nMit der professionellen Softwareentwicklung und der\nZusammenarbeit über Git und GitHub habe ich bisher\nwenig Erfahrung.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte in dieser Veranstaltung lernen, wie Softwareprojekte\nprofessionell geplant, entwickelt und umgesetzt werden.\nBesonders interessiert mich die Zusammenarbeit im Team\nsowie der praktische Umgang mit Git und GitHub.\nAußerdem möchte ich meine Programmierkenntnisse erweitern.\n"
+  },
+  {
+    "benutzer": "sahmed",
+    "studiengang": "Wirtschaftsinformatik / 3.Semester",
+    "profil": "https://github.com/sahmed",
+    "markdown": "# Steckbrief <S_Ahmed>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik / 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\n…\n\n"
+  },
+  {
+    "benutzer": "sam",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/sam",
+    "markdown": "# Steckbrief sam\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3. Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nBisher keine wirklichen, nur etwas Java im ersten Semester.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte, dass ich mehr Kenntnisse in dem Bereich erlange, mein Können erweitere und ggf. auch eigene Projekte damit bauen kann."
+  },
+  {
+    "benutzer": "sazy1",
+    "studiengang": "Ich studiere Wirtschaftsinformatik und bin im dritten Semester.",
+    "profil": "https://github.com/sazy1",
+    "markdown": "Steckbrief sazy1\n\nStudiengang und Semester\n\nIch studiere Wirtschaftsinformatik und bin im dritten Semester.\n\nMeine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bisher wenig Erfahrung mit Softwareentwicklung. Ich möchte lernen, wie man mit Git und GitHub arbeitet.\n\nDas erwarte ich von der Veranstaltung\n\nIch möchte die Grundlagen der Softwareentwicklung lernen und sicher mit Git und GitHub umgehen können.\n## Aufgabe 3\n\nDiese Änderung habe ich direkt im GitHub-Browser gemacht.\n"
+  },
+  {
+    "benutzer": "sd99",
+    "studiengang": "Wirtschaftsinformatik B.Sc 7",
+    "profil": "https://github.com/sd99",
+    "markdown": "# Steckbrief <sd99>\n\n## Studiengang und Semester\n- Studiengang: Wirtschaftsinformatik B.Sc\n- Semester: 7\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nMeine ersten Erfahrungen mit der Softwareentwicklung habe ich mit Flutter und Dart gesammelt. Angefangen hat alles mit einer einfachen To-do-App im Rahmen einer Übung. Danach habe ich mich weiter mit Flutter beschäftigt und eine eigene Android-App entwickelt. Wenn ich heute an meinen damaligen Code denke, muss ich schmunzeln. Von einer richtigen Struktur war ich damals noch weit entfernt.\n\nIm Studium haben wir von Anfang an mit Java gearbeitet. Zwischendurch habe ich auch Python, JavaScript, HTML und CSS ausprobiert. Irgendwann habe ich gemerkt, dass es sinnvoller ist, sich erst einmal auf eine Programmiersprache zu konzentrieren, statt ständig zwischen verschiedenen Sprachen zu wechseln.\n\nAlso bin ich bei Java geblieben und habe mich intensiver damit beschäftigt. Zunächst habe ich eine To-do-Anwendung ohne grafische Oberfläche programmiert. Mittlerweile arbeite ich an einer eigenen Web-App mit Java, Spring Boot, MySQL, HTML und CSS.\n\nDabei lerne ich besonders viel über das Zusammenspiel von Frontend und Backend. Ich merke, dass ich durch die Arbeit an einem eigenen Projekt vieles besser verstehe.\n\nChatGPT nutze ich zusätzlich als Lernhilfe, um Fragen zu klären und Code besser zu verstehen. Ich muss zwar immer noch vieles nachschlagen, aber das gehört für mich zum Lernen dazu.\n\nIch bin noch lange kein Profi, aber mittlerweile macht mir das Programmieren richtig Spaß.\n\n\n…\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte in dieser Veranstaltung vor allem lernen, wie man größere Softwareprojekte richtig plant und strukturiert. Bisher habe ich bei meinen eigenen Projekten vieles einfach ausprobiert und dabei gelernt. Jetzt würde ich gerne verstehen, wie man von Anfang an besser vorgeht und sauberen, übersichtlichen Code schreibt.\n\nBesonders interessiert mich die Softwarearchitektur. Ich möchte verstehen, wie man eine Anwendung so aufbaut, dass sie auch bei neuen Funktionen übersichtlich und leicht erweiterbar bleibt. Außerdem würde ich gerne lernen, wie ein Softwareprojekt von der ersten Idee über die Planung bis zur fertigen Anwendung entsteht.\n\nSpannend finde ich auch, wie Entwickler in Unternehmen zusammenarbeiten, zum Beispiel mit Git, GitHub und Code Reviews. Ich möchte lernen, mich besser in fremden Code einzuarbeiten, Software richtig zu testen und Fehler systematisch zu finden.\n\nWichtig ist mir außerdem, dass der Code langfristig verständlich und wartbar bleibt. Besonders freue ich mich auf praktische Übungen und echte Projekte, bei denen man das Gelernte direkt anwenden kann.\n\nMein Ziel ist es, die neuen Kenntnisse auch für meine eigene Web-App mit Java und Spring Boot zu nutzen.\n\n…\n"
+  },
+  {
+    "benutzer": "shiva",
+    "studiengang": "Studiengang nicht angegeben",
+    "profil": "https://github.com/shiva",
+    "markdown": "# Steckbrief <shiva>\n\n## Studiengang und Semester\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nkeine Ahnung\n\n…\n\n## Das erwarte ich von der Veranstaltung\nich will lernen\n\n…\n"
+  },
+  {
+    "benutzer": "skrl78",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/skrl78",
+    "markdown": "# Steckbrief skrl78\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bereits erste Erfahrungen mit Java gesammelt und kenne einige grundlegende Syntaxelemente. Meine Kenntnisse sind noch nicht fortgeschritten, und ich möchte sie im Laufe des Studiums weiter ausbauen und praktische Erfahrungen in der Softwareentwicklung sammeln.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte die Grundlagen der Softwaretechnik besser verstehen und lernen, wie man Softwareprojekte strukturiert plant und umsetzt. Außerdem möchte ich meine praktischen Fähigkeiten im Umgang mit Git und GitHub verbessern und lernen, effektiv mit anderen an Softwareprojekten zu arbeiten. \n\nIch freue mich darauf, die Zusammenarbeit mit Git und GitHub praktisch zu lernen.\n\nIch möchte lernen, Änderungen nachvollziehbar zu dokumentieren und gemeinsam an Softwareprojekten zu arbeiten.\n"
+  },
+  {
+    "benutzer": "skt435",
+    "studiengang": "Wirtschaftsinformatik im 3.Semester",
+    "profil": "https://github.com/skt435",
+    "markdown": "# Steckbrief skt435\n\n## Studiengang und Semester\nWirtschaftsinformatik im 3.Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nkeine Erfahrung mit Softwaretechnik.Möchte Erfahrung sammlen.\n…\n\n## Das erwarte ich von der Veranstaltung\nDas Basiswissen von Softwaretechnik erlernen und verstehen\n…\n"
+  },
+  {
+    "benutzer": "slr63",
+    "studiengang": "Wirtschaftsinformatik, 7. Semester",
+    "profil": "https://github.com/slr63",
+    "markdown": "# Steckbrief <slr63>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 7. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nBots in Python, Agenten in Go, Apps in C#, Webentwicklung, MySQL, ClickHouseDB, PostgreSQL\n\n## Das erwarte ich von der Veranstaltung\n\nViel zu lernen\n"
+  },
+  {
+    "benutzer": "Smu",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3. Semester",
+    "profil": "https://github.com/Smu",
+    "markdown": "# Steckbrief Sam\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nNicht wirklich\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie man professionell mit Git, GitHub, Branches und Pull Requests arbeitet und Softwareprojekte organisiert. // Ich teste etwas.\n"
+  },
+  {
+    "benutzer": "snab",
+    "studiengang": "Wirtschaftsinformatik Bachelor, 3. Semester",
+    "profil": "https://github.com/snab",
+    "markdown": "# Steckbrief snab\n\n## Studiengang und Semester\nWirtschaftsinformatik Bachelor, 3. Semester\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nEinführung in die Programmierung und Algorithmen und Datenstrukturen als Module bisher im Studium. \n\n…\n\n## Das erwarte ich von der Veranstaltung\nIch erwarte, dass ich durch die Veranstaltung mich der Softwareentwicklung vertrauter mache und dass ich lerne, wie man in diesem Bereich vorgeht.\n…\n"
+  },
+  {
+    "benutzer": "sngu",
+    "studiengang": "Wirtschaftsinformatik! 5. Semester",
+    "profil": "https://github.com/sngu",
+    "markdown": "# Steckbrief sngu\n\n## Studiengang und Semester \nWirtschaftsinformatik! 5. Semester\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nModul Einführung in die Programmierung und Algorithmen und Datenstrukturen\n\n\n## Das erwarte ich von der Veranstaltung\nIch erwarte ein grundlegendes Verständnis für den professionellen Softwareentwicklungsprozess sowie den praktischen Umgang mit Git, GitHub und agilen Methoden.\n\n"
+  },
+  {
+    "benutzer": "sshj44",
+    "studiengang": "Wirtschaftsinformatik B.Sc. im 3. Semester",
+    "profil": "https://github.com/sshj44",
+    "markdown": "# Steckbrief sshj44\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc. im 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nModule aus dem 1. & 2. Semester der THM sowie 1 Semester Python an der Universität Frankfurt\n\n## Das erwarte ich von der Veranstaltung\n\nRelevanz in der späteren Praxis sowie ein tiefes Verständnis für die Thematik \"Softwaretechnik\"\n"
+  },
+  {
+    "benutzer": "ssng61",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/ssng61",
+    "markdown": "## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe schon mit java und SQL gearbeitet, aber mit Git hatte ich bis jetzt noch nie gearbeitet\n\n## Das erwarte ich von der Veranstaltung\n\nich will wissen was der kern von SOftwaretechnik ist und wie es mir weiter helfen kann in deer zukunft.\n"
+  },
+  {
+    "benutzer": "stmx",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/stmx",
+    "markdown": "# Steckbrief stmx\n\n## Studiengang und Semester\nWirtschaftsinformatik 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nKleine Programme mit Java\n…\n\n## Das erwarte ich von der Veranstaltung\nGithub verstehen und benutzen können sowie eine gute Note\n…\n"
+  },
+  {
+    "benutzer": "TariqK2004",
+    "studiengang": "…Organisations- und IT-Sicherheit B.SC 3.te Semester",
+    "profil": "https://github.com/TariqK2004",
+    "markdown": "# Steckbrief TariqK2004\n\n## Studiengang und Semester\n\n…Organisations- und IT-Sicherheit B.SC 3.te Semester\n\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n… Bisher habe ich keine Erfahrung damit gemacht \n\n## Das erwarte ich von der Veranstaltung\n\n… Das ich die Veranstaltung mit mehr Wissen verlasse \n"
+  },
+  {
+    "benutzer": "tcam",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/tcam",
+    "markdown": "# Steckbrief <tcam>\n\n## Studiengang und Semester\nWirtschaftsinformatik 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nAbsoluter noob\n\n## Das erwarte ich von der Veranstaltung\nIch will am Ende des Semesters verstehen, wie man Software anständig baut."
+  },
+  {
+    "benutzer": "thng",
+    "studiengang": "Wirtschaftsinformatik B.Sc. in 5. Semester",
+    "profil": "https://github.com/thng",
+    "markdown": "# Steckbrief thng\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc. in 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nObjektorientierte Programmierung in Java, Web-Entwicklung mit html, javascript und php. Durch das Modul GUI, sowie Projekt I und Web-Technologie habe ein bisschen Git-Erkenntnisse gesammelt. \n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, Software strukturiert zu entwickeln und meine bisherigen Programmier- und Git-Kenntnisse zu vertiefen.\n"
+  },
+  {
+    "benutzer": "Tiger",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/Tiger",
+    "markdown": "# Steckbrief Tiger\n\n## Studiengang und Semester\nWirtschaftsinformatik B.Sc., 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nPG, AD, BSRN\n\n…\n\n## Das erwarte ich von der Veranstaltung\nNeue Erfahrungen, Neues Wissen für Software\n…\n"
+  },
+  {
+    "benutzer": "tnd",
+    "studiengang": "…B. Sc. Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/tnd",
+    "markdown": "# Steckbrief <tnd>\n\n## Studiengang und Semester\n\n…B. Sc. Wirtschaftsinformatik 3.Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n…Beim Herrn Gerlach erste Java Erfahrungen gemacht.\n\n## Das erwarte ich von der Veranstaltung\n\n…Von Noobie auf Beginner Level zu kommen\n"
+  },
+  {
+    "benutzer": "tngan",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/tngan",
+    "markdown": "# Steckbrief tngan\n\n## Studiengang und Semester \n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nAm Anfang meines Studiums habe ich das Modul „Einführung in die Programmierung” belegt und dort die Grundlagen von Java gelernt.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen, wie Software im Team geplant und entwickelt wird, und sicher mit Git und GitHub arbeiten \n"
+  },
+  {
+    "benutzer": "trry",
+    "studiengang": "Wirtschaftsinformatik B.Sc 3. Semester",
+    "profil": "https://github.com/trry",
+    "markdown": "# Steckbrief <trry>\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc\n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n\"Hello World\" schreiben\n\n## Das erwarte ich von der Veranstaltung\n\nDass man vielleicht auch ein paar praktische Einblicke bekommt, die man im Studium verwenden kann.\n"
+  },
+  {
+    "benutzer": "ttpr21",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/ttpr21",
+    "markdown": "# Steckbrief ttpr21\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., \n3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nKleine Projekte in Java. Mit Git habe ich schon gearbeitet.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erwarte, dass ich nach der Veranstaltung verstehe, wie große Softwaresysteme im Team professionell geplant und umgesetzt werden. Dazu muss gelehrt werden, wie man mit Git arbeitet.\n"
+  },
+  {
+    "benutzer": "tyfncc",
+    "studiengang": "Wirtschaftsinformatik 7. Semester",
+    "profil": "https://github.com/tyfncc",
+    "markdown": "# Steckbrief <tyfncc>\n\n## Studiengang und Semester\nWirtschaftsinformatik 7. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nPrivat kaum bis jetzt\nUni Java, Python und weitere Module\nNoch nichts richtig handfestes.\n\n## Das erwarte ich von der Veranstaltung\nGrundlagen der Softwaretechnik\nErfahrung mit GitHUB\n"
+  },
+  {
+    "benutzer": "uk",
+    "studiengang": "Wirtschaftsinformatik B.Sc. , 5. Semester",
+    "profil": "https://github.com/uk",
+    "markdown": "# Steckbrief uk\n\n## Studiengang und Semester\n    Wirtschaftsinformatik B.Sc. , 5. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n   PG, GUI\n…\n\n## Das erwarte ich von der Veranstaltung\n    Ich möchte lernen, wie Software entsteht und wie man langfristig an die Software arbeitet.\n…\n"
+  },
+  {
+    "benutzer": "uwar",
+    "studiengang": "BSc Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/uwar",
+    "markdown": "# Steckbrief uwar\n\n## Studiengang und Semester\n\nBSc Wirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nGrundkenntnisse in Java aus dem Studium, SQL baue ich gerade aus.\nBeruflich hatte ich vorher mit Zahlungsverkehrssystemen zu tun —\ndort eher aus Anwender- und Prozesssicht als selbst entwickelnd.\nMit Git arbeite ich seit dieser Übung zum ersten Mal richtig.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte verstehen, wie Softwareprojekte strukturiert ablaufen,\nstatt nur einzelne Programme zu schreiben. Konkret interessieren\nmich Anforderungen und Architektur — also was vor dem Code passiert.\n"
+  },
+  {
+    "benutzer": "val",
+    "studiengang": "Organisation und IT Sicherheit B.Sc., 3. Semester",
+    "profil": "https://github.com/val",
+    "markdown": "# Steckbrief val\n\n<!-- Beispiel mit einem erfundenen Kürzel — so kann Ihr Steckbrief aussehen. -->\n\n## Studiengang und Semester\n\nOrganisation und IT Sicherheit B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nSehr einfaches Programmieren in Java. Mit Git habe ich bisher nicht gearbeitet.\n\n## Das erwarte ich von der Veranstaltung\n\nDas ich mehr über Softwaretechnik lerne.\n"
+  },
+  {
+    "benutzer": "vic26",
+    "studiengang": "Wirtschaftsinformatik 3. Semester",
+    "profil": "https://github.com/vic26",
+    "markdown": "# Steckbrief vic26\n\n## Studiengang und Semester\n- Wirtschaftsinformatik 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe bereits mit Java, Python und SQL gearbeitet. Außerdem habe ich eine eigene Webseite mit Unterstützung von KI entwickelt und dabei erste praktische Erfahrungen mit der Softwareentwicklung gesammelt\n\n## Das erwarte ich von der Veranstaltung\nIch möchte lernen wie größere Softwareprojekte strukturiert geplant und entwickelt werden"
+  },
+  {
+    "benutzer": "virus",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 3. Semester",
+    "profil": "https://github.com/virus",
+    "markdown": "# Steckbrief virus\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\n5 Semester Geoinformatik und 2 Semester Wirtschaftsinformatik\n\n## Das erwarte ich von der Veranstaltung\n\nPraxisnähe\n"
+  },
+  {
+    "benutzer": "vkab",
+    "studiengang": "Wirtschaftsinformatik B.Sc. 3. Semester",
+    "profil": "https://github.com/vkab",
+    "markdown": "# Steckbrief <vkab>\n\n## Studiengang und Semester\nWirtschaftsinformatik B.Sc. 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nProgrammieren 1 mit Java\n…\n\n## Das erwarte ich von der Veranstaltung\nViel neues zu lernen\n…\n"
+  },
+  {
+    "benutzer": "wnga",
+    "studiengang": "Wirtschaftsinformatik B.Sc., 5. Semester",
+    "profil": "https://github.com/wnga",
+    "markdown": "# Steckbrief wnga\n\n## Studiengang und Semester\n\nWirtschaftsinformatik B.Sc., 5. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nProgrammierung in Java, PHP, CSS, HTML sowie JavaScript und Dart. Mit Datenbanken wie MySQL und MariaDB habe ich bereits gearbeitet. \nIch habe auch schon ein Webanwendungen nämlich Skill-Match und ein Lernraum-Buchungssystem sowie eine To-Do-Liste entwickelt. Dazu habe ich Git einsetzen müssen.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte konkret nachvollziehen, wie die Softwareentwicklung läuft. Das heißt wie der Prozess aufgebaut ist und was oder welche Aufgaben bei jedem Schritt zu erledigen ist.\n"
+  },
+  {
+    "benutzer": "yamekk",
+    "studiengang": "B. Sc. Organisations und IT-Sicherheit, 3.Semester",
+    "profil": "https://github.com/yamekk",
+    "markdown": "# Steckbrief <yamekk>\n\n## Studiengang und Semester\nB. Sc. Organisations und IT-Sicherheit, 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nJa\n\n## Das erwarte ich von der Veranstaltung\nnicht Hardwaretechnik :D"
+  },
+  {
+    "benutzer": "ygue",
+    "studiengang": "Wirtschaftsinformatik (B.Sc.) im 3. Semester an der THM in Friedberg.",
+    "profil": "https://github.com/ygue",
+    "markdown": "# Steckbrief ygue\n\n## Studiengang und Semester\nWirtschaftsinformatik (B.Sc.) im 3. Semester an der THM in Friedberg.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nIch habe bisher Grundlagen im Studium gelernt und erste Erfahrungen mit dem Programmieren gemacht. Das möchte ich hier weiter vertiefen.\n\n## Das erwarte ich von der Veranstaltung\nIch erwarte einen guten Einblick in die Planung und Entwicklung von Softwareprojekten. Besonders interessieren mich agile Methoden, die Arbeit mit Git und GitHub sowie gutes Arbeiten im Team.\n"
+  },
+  {
+    "benutzer": "ykar",
+    "studiengang": "Wirtschaftsinformatik, 3. Semester",
+    "profil": "https://github.com/ykar",
+    "markdown": "# Steckbrief ykar\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch stehe am Anfang meiner Reise in der Softwareentwicklung und bringe eine ausgeprägte Begeisterung für IT-Lösungen und Automatisierung mit. Sowohl im beruflichen Umfeld als auch in privaten Projekten sammle ich kontinuierlich praktische Erfahrung. Mein Schwerpunkt liegt derzeit auf der Automatisierung von Prozessen mittels PowerShell sowie dem Entwickeln, Konfigurieren und Optimieren von KI-Agenten. Mich reizt es, wiederkehrende Aufgaben effizienter zu gestalten und modernste Technologien zielgerichtet einzusetzen.\n\n## Das erwarte ich von der Veranstaltung\n\nIch erhoffe mir von der Veranstaltung vor allem praktische Einblicke und konkrete Lösungsansätze, die ich direkt in meinen Alltag integrieren kann. Da ich bereits erste Erfahrungen mit PowerShell und KI-Agenten gesammelt habe, möchte ich mein Verständnis vertiefen und lernen, wie ich Workflows noch strukturierter und effizienter aufbaue.\n\nBesonders wichtig ist mir der Austausch mit den Referenten und anderen Teilnehmenden, um neue Impulse zu erhalten, typische Stolpersteine in der Entwicklung frühzeitig zu vermeiden und meine Kenntnisse auf das nächste Level zu heben.\n"
+  },
+  {
+    "benutzer": "yoibr42",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/yoibr42",
+    "markdown": "# Steckbrief <yoibr42>\nYosef Ibrahim\n\n## Studiengang und Semester\nWirtschaftsinformatik \n3.Semester\n\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nLeider habe ich kein Erfahrung mir Softwareentwicklung\n…\n\n## Das erwarte ich von der Veranstaltung\nIch erhoffe mir mehr in dem Bereich zu Lernen um dies dann auch Zukünftig verwenden zu können.\n\n…\n"
+  },
+  {
+    "benutzer": "ysbi82",
+    "studiengang": "Wirtschaftsinformatik, 3 Semester",
+    "profil": "https://github.com/ysbi82",
+    "markdown": "# Steckbrief ysbi82\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3 Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe erste Erfahrungen mit Java und SQL gesammelt.Ich möchte meine Programmierkenntnisse verbessern\n\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte lernen,wie man Softwareprojekte entwickelt und Git und GitHub richtig verwendet"
+  },
+  {
+    "benutzer": "Z-266",
+    "studiengang": "wirtschaftinformatik B.sc dritte semester",
+    "profil": "https://github.com/Z-266",
+    "markdown": "# Steckbrief alfred\n\n## Studiengang und Semester\n\nwirtschaftinformatik B.sc\ndritte semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nhabe schon beim appel und lenovo gearbeitet\n\n## Das erwarte ich von der Veranstaltung\n\nalle oder fast alle  software verstehen zu koennen \n\n"
+  },
+  {
+    "benutzer": "ZahraGit12",
+    "studiengang": "Wirtschaftsinformatik, 3 Semester",
+    "profil": "https://github.com/ZahraGit12",
+    "markdown": "# Steckbrief ZahraGit12\n\n## Studiengang und Semester\n\nWirtschaftsinformatik, 3 Semester \n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe vor diesem Semester keine einzigen Erfahrungen in dem Bereich kennengelernt.\n\n\n## Das erwarte ich von der Veranstaltung\n\nDass ich in dem Thema vertraut bin und dadurch die Klausur meistere.\n\n"
+  },
+  {
+    "benutzer": "zc",
+    "studiengang": "Wirtschaftsinformatik Bachelor 3. Semester",
+    "profil": "https://github.com/zc",
+    "markdown": "# Steckbrief curtis\n\n## Studiengang und Semester\n\nWirtschaftsinformatik Bachelor 3. Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nkeine\n\n## Das erwarte ich von der Veranstaltung\n\ndas mich die Veranstaltung im Bereich der Softwaretechnik auf eine neue Ebene bringt.\n"
+  },
+  {
+    "benutzer": "zcbn",
+    "studiengang": "Ich studiere Wirtschaftsinformatik im 7. Semester.",
+    "profil": "https://github.com/zcbn",
+    "markdown": "# Steckbrief zcbn\n\n## Studiengang und Semester\n\nIch studiere Wirtschaftsinformatik im 7. Semester.\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\n\nIch habe bereits erste Erfahrungen mit der Programmierung und Softwareentwicklung im Studium gesammelt. Dabei habe ich grundlegende Kenntnisse erworben und möchte diese weiter vertiefen.\n\n## Das erwarte ich von der Veranstaltung\n\nIch möchte in dieser Veranstaltung meine Kenntnisse in der Softwareentwicklung vertiefen und neue Methoden kennenlernen. Außerdem möchte ich lernen, wie Softwareprojekte strukturiert geplant und im Team umgesetzt werden.\n"
+  },
+  {
+    "benutzer": "zcoel",
+    "studiengang": "Wirtschaftsinformatik 3.Semester",
+    "profil": "https://github.com/zcoel",
+    "markdown": "# Steckbrief zcoel\n\n## Studiengang und Semester\nWirtschaftsinformatik 3.Semester\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nLeider Keine \n\n## Das erwarte ich von der Veranstaltung\nInteraktives und spannende Vorlesungen mit Integration von Studierenden\n"
+  },
+  {
+    "benutzer": "zomj",
+    "studiengang": "Wirtschaftsinformatik B.sc. 3. Semester",
+    "profil": "https://github.com/zomj",
+    "markdown": "# Steckbrief <zomj>\n\n## Studiengang und Semester\nWirtschaftsinformatik B.sc. 3. Semester\n…\n\n## Meine bisherige Erfahrung mit Softwareentwicklung\nanspruchsvolle Übung\n…\n\n## Das erwarte ich von der Veranstaltung\nDas es lustig wird.\n…\n"
+  }
+];
+
+const liste = document.getElementById("namen");
+const suche = document.getElementById("suche");
+const treffer = document.getElementById("treffer");
+const inhalt = document.getElementById("inhalt");
+let aktuell = null;
+
+function esc(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function inline(text) {
+  let s = esc(text);
+  s = s.replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,
+    '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  return s;
+}
+
+function markdown(text) {
+  const zeilen = text.replace(/\r\n/g, "\n").split("\n");
+  if (zeilen.length && /^#\s+/.test(zeilen[0])) zeilen.shift();
+
+  const teile = [];
+  let absatz = [];
+  let liste = null;
+
+  function absatzSchliessen() {
+    if (absatz.length) {
+      teile.push("<p>" + inline(absatz.join(" ")) + "</p>");
+      absatz = [];
+    }
+  }
+  function listeSchliessen() {
+    if (liste) {
+      teile.push("<" + liste + ">" + listeInhalt.join("") + "</" + liste + ">");
+      liste = null;
+      listeInhalt = [];
+    }
+  }
+  let listeInhalt = [];
+
+  for (const roh of zeilen) {
+    const zeile = roh.trim();
+    if (!zeile) {
+      absatzSchliessen();
+      listeSchliessen();
+      continue;
+    }
+    let m = zeile.match(/^(#{2,4})\s+(.*)$/);
+    if (m) {
+      absatzSchliessen();
+      listeSchliessen();
+      const stufe = m[1].length + 1;
+      teile.push("<h" + stufe + ">" + inline(m[2]) + "</h" + stufe + ">");
+      continue;
+    }
+    m = zeile.match(/^[-*]\s+(.*)$/);
+    if (m) {
+      absatzSchliessen();
+      if (liste !== "ul") { listeSchliessen(); liste = "ul"; }
+      listeInhalt.push("<li>" + inline(m[1]) + "</li>");
+      continue;
+    }
+    m = zeile.match(/^\d+\.\s+(.*)$/);
+    if (m) {
+      absatzSchliessen();
+      if (liste !== "ol") { listeSchliessen(); liste = "ol"; }
+      listeInhalt.push("<li>" + inline(m[1]) + "</li>");
+      continue;
+    }
+    listeSchliessen();
+    absatz.push(zeile);
+  }
+  absatzSchliessen();
+  listeSchliessen();
+  return teile.join("\n");
+}
+
+function zeige(eintrag) {
+  aktuell = eintrag.benutzer;
+  for (const knopf of liste.querySelectorAll("button")) {
+    knopf.setAttribute("aria-current", knopf.dataset.benutzer === aktuell ? "true" : "false");
+  }
+  inhalt.innerHTML =
+    '<div class="detail-kopf">' +
+      "<h2>" + esc(eintrag.benutzer) + "</h2>" +
+      '<a class="profil-link" href="' + esc(eintrag.profil) + '" target="_blank" rel="noopener">GitHub-Profil von ' + esc(eintrag.benutzer) + "</a>" +
+    "</div>" +
+    markdown(eintrag.markdown);
+}
+
+function baueListe() {
+  liste.innerHTML = "";
+  for (const eintrag of STECKBRIEFE) {
+    const li = document.createElement("li");
+    const knopf = document.createElement("button");
+    knopf.type = "button";
+    knopf.dataset.benutzer = eintrag.benutzer;
+    knopf.innerHTML =
+      '<span class="name">' + esc(eintrag.benutzer) + "</span>" +
+      '<span class="stg">' + esc(eintrag.studiengang) + "</span>";
+    knopf.addEventListener("click", () => zeige(eintrag));
+    li.appendChild(knopf);
+    liste.appendChild(li);
+  }
+}
+
+function filtere() {
+  const begriff = suche.value.trim().toLowerCase();
+  let sichtbar = 0;
+  let erster = null;
+  const sichtbareNamen = new Set();
+  for (const knopf of liste.querySelectorAll("button")) {
+    const eintrag = STECKBRIEFE.find((e) => e.benutzer === knopf.dataset.benutzer);
+    const passt =
+      !begriff ||
+      eintrag.benutzer.toLowerCase().includes(begriff) ||
+      eintrag.studiengang.toLowerCase().includes(begriff);
+    knopf.parentElement.hidden = !passt;
+    if (passt) {
+      sichtbar++;
+      sichtbareNamen.add(eintrag.benutzer);
+      if (!erster) erster = eintrag;
+    }
+  }
+  treffer.textContent = sichtbar + " von " + STECKBRIEFE.length + " Steckbriefen";
+  if (sichtbar === 0) {
+    inhalt.innerHTML = '<p class="leer">Kein Steckbrief passt zur Suche.</p>';
+    aktuell = null;
+  } else if (!aktuell || !sichtbareNamen.has(aktuell)) {
+    zeige(erster);
+  }
+}
+
+baueListe();
+if (STECKBRIEFE.length) zeige(STECKBRIEFE[0]);
+suche.addEventListener("input", filtere);
+filtere();
+</script>
+</body>
+</html>

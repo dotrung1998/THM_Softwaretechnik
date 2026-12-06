@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Farbprobe im Corporate Design der THM</title>
+<style>
+  :root {
+    --thm-gruen: #80BA24;
+    --thm-grau: #4A5C66;
+    --thm-rot: #9C132E;
+    --thm-gelb: #F4AA00;
+    --thm-hellblau: #00B8E4;
+    --thm-blau: #002878;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 1.5rem 3rem;
+    background: #FFFFFF;
+    color: var(--thm-grau);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 46rem;
+    margin: 0 auto;
+  }
+
+  header {
+    border-top: 0.5rem solid var(--thm-gruen);
+    padding-top: 2rem;
+    margin-bottom: 2rem;
+  }
+
+  h1 {
+    margin: 0 0 1rem;
+    padding-left: 0.9rem;
+    border-left: 0.4rem solid var(--thm-gruen);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--thm-grau);
+  }
+
+  p {
+    margin: 0 0 1.25rem;
+    color: var(--thm-grau);
+  }
+
+  a {
+    color: var(--thm-blau);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  a:hover,
+  a:focus {
+    text-decoration-thickness: 0.15em;
+  }
+
+  .aktionen {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin: 1.75rem 0 2.5rem;
+  }
+
+  button {
+    padding: 0.7rem 1.4rem;
+    border: 0;
+    border-radius: 0.2rem;
+    background: var(--thm-gruen);
+    color: #FFFFFF;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  button:hover,
+  button:focus-visible {
+    outline: 0.2rem solid var(--thm-blau);
+    outline-offset: 0.15rem;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+  }
+
+  caption {
+    caption-side: top;
+    text-align: left;
+    padding-bottom: 0.6rem;
+    font-weight: 700;
+    color: var(--thm-grau);
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    border-bottom: 0.0625rem solid var(--thm-grau);
+  }
+
+  thead th {
+    background: var(--thm-grau);
+    color: #FFFFFF;
+    border-bottom: 0;
+  }
+
+  tbody th {
+    font-weight: 600;
+  }
+
+  .hinweis {
+    margin-top: 2rem;
+    padding: 0.9rem 1.1rem;
+    border-left: 0.35rem solid var(--thm-gelb);
+    color: var(--thm-grau);
+  }
+
+  .fehler {
+    color: var(--thm-rot);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Farbprobe im Corporate Design der THM</h1>
+  </header>
+
+  <p>
+    Diese Seite zeigt Überschrift, Absatz, Link, Schaltfläche und Tabelle mit den
+    Farben des Corporate Designs der Technischen Hochschule Mittelhessen. Fließtext
+    steht in THM Grau auf Weiß, Akzente setzt THM Grün.
+  </p>
+
+  <p>
+    Weiterführende Angaben stehen im
+    <a href="https://go.thm.de/cd">CD-Manual der THM</a>.
+  </p>
+
+  <div class="aktionen">
+    <button type="button">Farbprobe bestätigen</button>
+  </div>
+
+  <table>
+    <caption>Farbrollen dieser Seite</caption>
+    <thead>
+      <tr>
+        <th scope="col">Farbe</th>
+        <th scope="col">Verwendung</th>
+        <th scope="col">Beispiel</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <th scope="row">THM Grün</th>
+        <td>Akzentbalken, Schaltfläche</td>
+        <td>Hauptfarbe</td>
+      </tr>
+      <tr>
+        <th scope="row">THM Grau</th>
+        <td>Fließtext, Tabellenkopf</td>
+        <td>Hauptfarbe</td>
+      </tr>
+      <tr>
+        <th scope="row">THM Blau</th>
+        <td>Links, Fokusrahmen</td>
+        <td>Sekundärfarbe</td>
+      </tr>
+      <tr>
+        <th scope="row">THM Rot</th>
+        <td>Fehlermeldungen, sparsam</td>
+        <td><span class="fehler">Beispiel</span></td>
+      </tr>
+      <tr>
+        <th scope="row">THM Gelb</th>
+        <td>Hinweisfläche, einmal je Seite</td>
+        <td>Akzent</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="hinweis">
+    Hinweis: Ein THM-Logo ist hier bewusst nicht gezeichnet; es stammt aus dem
+    CD-Manual.
+  </p>
+</main>
+</body>
+</html>

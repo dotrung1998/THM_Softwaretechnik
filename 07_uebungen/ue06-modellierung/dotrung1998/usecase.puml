@@ -1,0 +1,69 @@
+@startuml usecase-terminplaner
+' Use-Case-Diagramm zu Beschreibung 1 ("Was der Terminplaner leistet")
+' Quelle: 03_repo_material/thm_wk-1208_softwaretechnik-uebungen/ue06/fall.md
+
+left to right direction
+skinparam packageStyle rectangle
+skinparam usecase {
+  BackgroundColor #FDFDF5
+  BorderColor #555555
+}
+skinparam actor {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+}
+
+actor "Studierende" as Studierende
+actor "Lehrende" as Lehrende
+actor "Sekretariate" as Sekretariate
+actor "Anmeldedienst des\nRechenzentrums" as Anmeldedienst
+
+rectangle "Terminplaner" {
+
+  usecase "Sprechstunde anlegen\n(Datum, Beginn, Ende, Ort;\nZuteilung in 15-Minuten-Zeitfenster)" as UC_Anlegen
+  usecase UC_Buchen as "Zeitfenster buchen\n--\nErweiterungspunkte:\nausgebucht"
+  usecase "Buchung stornieren" as UC_Stornieren
+  usecase "Auf Warteliste setzen" as UC_Warteliste
+  usecase "Sprechstunde absagen" as UC_Absagen
+  usecase "Gebuchte benachrichtigen" as UC_BenachrichtigenGebuchte
+  usecase "Lehrperson benachrichtigen" as UC_BenachrichtigenLehrperson
+  usecase "Mit Hochschulkonto anmelden" as UC_Anmelden
+  usecase "Anmeldung prüfen" as UC_AnmeldungPruefen
+  usecase "Buchung als iCal-Datei\nherunterladen" as UC_iCal
+
+  ' Anmeldung ist Voraussetzung fuer buchen, stornieren, anlegen und absagen
+  UC_Buchen .> UC_Anmelden : <<include>>
+  UC_Stornieren .> UC_Anmelden : <<include>>
+  UC_Anlegen .> UC_Anmelden : <<include>>
+  UC_Absagen .> UC_Anmelden : <<include>>
+
+  ' Der Anmeldedienst prueft, ob die Anmeldung gilt
+  UC_Anmelden .> UC_AnmeldungPruefen : <<include>>
+
+  ' Benachrichtigungen sind Teil von absagen bzw. stornieren
+  UC_Absagen .> UC_BenachrichtigenGebuchte : <<include>>
+  UC_Stornieren .> UC_BenachrichtigenLehrperson : <<include>>
+
+  ' Warteliste nur, wenn die Sprechstunde ausgebucht ist
+  UC_Warteliste .> UC_Buchen : <<extend>>\n  ausgebucht
+}
+
+Studierende --> UC_Buchen
+Studierende --> UC_Stornieren
+Studierende --> UC_iCal
+Lehrende --> UC_Anlegen
+Lehrende --> UC_Absagen
+Sekretariate --> UC_Anlegen
+Anmeldedienst --> UC_AnmeldungPruefen
+
+note right of UC_Warteliste
+  Erweiterung von "Zeitfenster buchen":
+  nur wenn die Sprechstunde ausgebucht ist
+end note
+
+note bottom of UC_BenachrichtigenGebuchte
+  Bei Absage einer Sprechstunde werden alle
+  benachrichtigt, die ein Zeitfenster gebucht haben.
+end note
+
+@enduml

@@ -1,0 +1,57 @@
+@startuml aktivitaet-zeitfenster-buchen
+' Aktivitaetsdiagramm zu Beschreibung 2 ("Ein Zeitfenster buchen")
+' Quelle: 03_repo_material/thm_wk-1208_softwaretechnik-uebungen/ue06/fall.md
+
+skinparam backgroundColor #FDFDF5
+skinparam activity {
+  BackgroundColor #FFFFFF
+  BorderColor #555555
+  DiamondBackgroundColor #F5F5E8
+}
+skinparam swimlane {
+  BorderColor #555555
+  TitleBackgroundColor #EFEFE3
+}
+
+|Studentin|
+start
+:wählt eine Sprechstunde aus;
+if (ist sie noch nicht angemeldet?) then (ja)
+  :meldet sich mit ihrem\nHochschulkonto an;
+else (nein)
+  ' keine weitere Aktion noetig
+endif
+
+|Terminplaner|
+repeat
+  :zeigt ihr die freien Zeitfenster\nder Sprechstunde;
+  if (ist noch ein Zeitfenster\nfrei?) then (ja)
+    |Studentin|
+    :wählt eines aus und\nträgt ihr Anliegen ein;
+    |Terminplaner|
+    :prüft, ob das Zeitfenster\nnoch frei ist;
+  else (nein)
+    :bietet ihr die Warteliste an;
+    |Studentin|
+    if (nimmt sie an?) then (ja)
+      |Terminplaner|
+      :setzt sie auf die Warteliste;
+      stop
+    else (nein)
+      stop
+    endif
+  endif
+repeat while (ist es inzwischen vergeben?) is (ja) not (nein, frei)
+
+:trägt die Buchung ein;
+
+fork
+  :schickt der Studentin eine Bestätigung\nmit iCal-Datei;
+fork again
+  :benachrichtigt die Lehrperson;
+fork again
+  :vermerkt das Zeitfenster als gebucht;
+end fork
+
+stop
+@enduml
